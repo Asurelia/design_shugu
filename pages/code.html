@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Éditeur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    /* ── xtr- : chrome de l'éditeur reproduit en statique ─────────────────
+       Le vrai éditeur est CodeMirror 6 (DOM dynamique). On reproduit ici son
+       chrome visible — gouttière de numéros, lignes colorées (HighlightStyle
+       Celestial Veil), minimap @replit, indicateur LSP — avec les vraies
+       classes CM (.cm-editor/.cm-gutters/.cm-line) là où elles existent, et
+       des classes xtr- là où le rendu n'est qu'un canvas/overlay JS. */
+    .xtr-cm { position:absolute; inset:0; display:flex; overflow:hidden; }
+    .xtr-cm .cm-editor { flex:1; min-width:0; display:flex; }
+    .xtr-cm-gutter {
+      flex:0 0 auto; padding:16px 10px 16px 14px; text-align:right;
+      font-family:var(--font-mono); font-size:12px; line-height:1.6;
+      color:var(--on-surface-muted);
+      border-right:1px solid rgba(255,255,255,0.04);
+      user-select:none;
+    }
+    .xtr-cm-gutter .gl { display:block; height:21px; }
+    .xtr-cm-gutter .gl.active { color:var(--primary); }
+    .xtr-cm-code {
+      flex:1; min-width:0; overflow:hidden; padding:16px 0;
+      font-family:var(--font-mono); font-size:13px; line-height:1.6;
+      white-space:pre; tab-size:2;
+    }
+    .xtr-cm-code .cm-line { display:block; height:21px; padding-left:12px !important; }
+    .xtr-cm-code .cm-line.active { background:rgba(224,142,254,0.04); }
+    /* tokens — couleurs exactes de theme.ts (HighlightStyle veilHighlight) */
+    .tk-kw   { color:#d180ef; }
+    .tk-ctl  { color:#e08efe; font-weight:600; }
+    .tk-str  { color:#8aefc7; }
+    .tk-num  { color:#ffcf6b; }
+    .tk-com  { color:#6e6a89; font-style:italic; }
+    .tk-fn   { color:#81ecff; }
+    .tk-type { color:#fd6c9c; }
+    .tk-prop { color:#c9b9ff; }
+    .tk-op   { color:#a5a0bf; }
+    .tk-var  { color:#ece8f5; }
+    .tk-bool { color:#ffcf6b; }
+    .tk-meta { color:#81ecff; }
+    /* sticky scroll overlay (reprend .cm-sticky-overlay) */
+    .xtr-cm .cm-sticky-overlay {
+      left:48px; right:64px; top:0;
+      padding:3px 0; line-height:1.6;
+    }
+    .xtr-cm .cm-sticky-overlay .cm-sticky-line { color:var(--on-surface-variant); }
+    /* minimap — le vrai est un canvas @replit ; ici une colonne de barres */
+    .xtr-minimap {
+      flex:0 0 62px; align-self:stretch; position:relative;
+      background:rgba(7,7,16,0.6);
+      border-left:1px solid rgba(255,255,255,0.04);
+      padding:16px 7px; overflow:hidden;
+    }
+    .xtr-minimap .mm-line { height:3px; margin-bottom:2px; border-radius:1px; background:rgba(165,160,191,0.18); }
+    .xtr-minimap .mm-line.k { background:rgba(209,128,239,0.34); }
+    .xtr-minimap .mm-line.s { background:rgba(138,239,199,0.3); }
+    .xtr-minimap .mm-line.c { background:rgba(110,106,137,0.34); }
+    .xtr-minimap .mm-view {
+      position:absolute; left:0; right:0; top:64px; height:120px;
+      background:rgba(224,142,254,0.08);
+      border-top:1px solid rgba(224,142,254,0.18);
+      border-bottom:1px solid rgba(224,142,254,0.18);
+    }
+    /* zone éditeur + dock empilés dans .ide-editor (statique, pas de panels) */
+    .xtr-edit-dock { position:absolute; inset:0; display:flex; flex-direction:column; }
+    .xtr-edit-area { flex:1; min-height:0; position:relative; }
+    .xtr-dock-area { flex:0 0 220px; min-height:0; position:relative; }
+    .xtr-dock-area .dock { position:relative; }
+  </style>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar — vue code : le MenuBar est monté juste après le brand -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+
+      <!-- MenuBar (généré depuis le registre de commandes ; vue code uniquement) -->
+      <div class="menubar" data-tauri-drag-region="false">
+        <div class="menubar-entry"><button class="menubar-btn">File</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Edit</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Selection</button></div>
+        <!-- View ouvert : démontre le dropdown .chat-ctx.menubar-dropdown -->
+        <div class="menubar-entry" style="position:relative">
+          <button class="menubar-btn open" aria-expanded="true">View</button>
+          <div class="chat-ctx menubar-dropdown" role="menu">
+            <button class="chat-ctx-item" role="menuitem"><span class="label">Ouvrir un fichier…</span><span class="kbd">⌘P</span></button>
+            <button class="chat-ctx-item" role="menuitem"><span class="label">Rechercher dans les fichiers</span><span class="kbd">⌘⇧F</span></button>
+            <button class="chat-ctx-item" role="menuitem"><span class="label">Plan / Outline</span></button>
+            <button class="chat-ctx-item" role="menuitem"><span class="label">Basculer le terminal</span><span class="kbd">⌃`</span></button>
+            <button class="chat-ctx-item" role="menuitem"><span class="label">Word wrap</span><span class="kbd">⌥Z</span></button>
+            <button class="chat-ctx-item" role="menuitem" disabled aria-disabled="true"><span class="label">Comparer avec HEAD</span></button>
+          </div>
+        </div>
+        <div class="menubar-entry"><button class="menubar-btn">Go</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Terminal</button></div>
+      </div>
+
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail — .active sur Editor (2ᵉ item) -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn active" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Side panel : explorateur de fichiers (SideFiles → FileNode) -->
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head">
+            <div class="side-title">Explorer · shugu-forge</div>
+            <button class="side-new" title="New file or folder at root"><span class="ic" data-ic="plus" data-size="11"></span></button>
+          </div>
+          <div class="side-list scroll">
+
+            <!-- dossier src (ouvert) -->
+            <div class="side-item" style="padding-left:10px">
+              <span class="file-chevron">▾</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">src</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+
+            <!--   src/features (ouvert) -->
+            <div class="side-item" style="padding-left:24px">
+              <span class="file-chevron">▾</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">features</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+
+            <!--     src/features/code (ouvert) -->
+            <div class="side-item" style="padding-left:38px">
+              <span class="file-chevron">▾</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">code</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+            <div class="side-item active" style="padding-left:52px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">CodeMirrorEditor.tsx</span>
+              <span class="meta" style="color:var(--warn)">M</span>
+            </div>
+            <div class="side-item" style="padding-left:52px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">views-code.tsx</span>
+            </div>
+            <div class="side-item" style="padding-left:52px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">FindPanel.tsx</span>
+            </div>
+            <div class="side-item" style="padding-left:52px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">OutlinePanel.tsx</span>
+              <span class="meta" style="color:var(--success)">A</span>
+            </div>
+
+            <!--     src/features/chat (fermé) -->
+            <div class="side-item" style="padding-left:38px">
+              <span class="file-chevron">▸</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">chat</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+            <div class="side-item" style="padding-left:38px">
+              <span class="file-chevron">▸</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">git</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+
+            <!--   src/components (fermé) -->
+            <div class="side-item" style="padding-left:24px">
+              <span class="file-chevron">▸</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">components</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+            <div class="side-item" style="padding-left:24px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">main.tsx</span>
+            </div>
+
+            <!-- dossier src-tauri (fermé) -->
+            <div class="side-item" style="padding-left:10px">
+              <span class="file-chevron">▸</span>
+              <span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span>
+              <span class="label">src-tauri</span>
+              <button class="file-add-btn" title="New file or folder here"><span class="ic" data-ic="plus" data-size="10"></span></button>
+            </div>
+
+            <!-- fichiers racine -->
+            <div class="side-item" style="padding-left:10px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">package.json</span>
+            </div>
+            <div class="side-item" style="padding-left:10px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">vite.config.ts</span>
+              <span class="meta" style="color:var(--tertiary)">?</span>
+            </div>
+            <div class="side-item" style="padding-left:10px">
+              <span class="file-chevron-spacer"></span>
+              <span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span>
+              <span class="label">README.md</span>
+            </div>
+          </div>
+        </aside>
+        <div class="side-resize" title="Drag to resize"></div>
+      </div>
+
+      <!-- Content : vue code → .content-head puis .content-body -->
+      <div class="content">
+
+        <div class="content-head">
+          <div class="content-title">Editor</div>
+          <div class="content-sub">src/features/code/CodeMirrorEditor.tsx</div>
+          <div style="flex:1"></div>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="git" data-size="11"></span> Commit</button>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="11"></span> Ask Shugu</button>
+          <button class="lgb lgb-sm" title="Basculer le panneau"><span class="ic" data-ic="list" data-size="11"></span></button>
+        </div>
+
+        <div class="content-body">
+
+          <!-- IDE shell : onglets + breadcrumbs + éditeur + outline + statusbar -->
+          <div class="ide-shell">
+
+            <!-- Onglets de fichiers ouverts -->
+            <div class="ide-tabs scroll-x">
+              <button class="ide-tab active modified">
+                <span class="ico">🔷</span><span>CodeMirrorEditor.tsx</span>
+                <span class="dot"></span><span class="x">×</span>
+              </button>
+              <button class="ide-tab">
+                <span class="ico">🔷</span><span>views-code.tsx</span><span class="x">×</span>
+              </button>
+              <button class="ide-tab">
+                <span class="ico">🦀</span><span>main.rs</span><span class="x">×</span>
+              </button>
+              <button class="ide-tab">
+                <span class="ico">🎨</span><span>celestial-veil.css</span><span class="x">×</span>
+              </button>
+            </div>
+
+            <div class="ide-body">
+
+              <!-- Breadcrumbs (path segments + symbole courant) -->
+              <div class="breadcrumbs" role="navigation" aria-label="Breadcrumbs">
+                <span class="breadcrumbs__seg"><span class="breadcrumbs__text">src</span></span>
+                <span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">features</span></span>
+                <span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">code</span></span>
+                <span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">CodeMirrorEditor.tsx</span></span>
+                <span class="breadcrumbs__seg breadcrumbs__seg--sym"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">CodeMirrorEditor</span></span>
+              </div>
+
+              <div class="ide-main">
+
+                <!-- Éditeur CodeMirror (simulé) + dock bas, empilés -->
+                <div class="ide-editor">
+                  <div class="xtr-edit-dock">
+
+                    <div class="xtr-edit-area">
+                      <div class="xtr-cm">
+
+                        <!-- Sticky scroll : entête de scope sous le scroll -->
+                        <div class="cm-sticky-overlay">
+                          <div class="cm-sticky-line"><span class="tk-kw">export</span> <span class="tk-kw">const</span> <span class="tk-var">CodeMirrorEditor</span> <span class="tk-op">=</span> <span class="tk-fn">forwardRef</span>(<span class="tk-op">(</span>props<span class="tk-op">,</span> ref<span class="tk-op">)</span> <span class="tk-op">=&gt;</span> {</div>
+                        </div>
+
+                        <div class="cm-editor">
+                          <!-- Gouttière de numéros de ligne -->
+                          <div class="xtr-cm-gutter">
+                            <span class="gl">31</span><span class="gl">32</span><span class="gl">33</span>
+                            <span class="gl">34</span><span class="gl">35</span><span class="gl">36</span>
+                            <span class="gl active">37</span><span class="gl">38</span><span class="gl">39</span>
+                            <span class="gl">40</span><span class="gl">41</span><span class="gl">42</span>
+                            <span class="gl">43</span><span class="gl">44</span><span class="gl">45</span>
+                            <span class="gl">46</span><span class="gl">47</span><span class="gl">48</span>
+                            <span class="gl">49</span><span class="gl">50</span><span class="gl">51</span>
+                            <span class="gl">52</span><span class="gl">53</span><span class="gl">54</span>
+                            <span class="gl">55</span><span class="gl">56</span><span class="gl">57</span>
+                            <span class="gl">58</span><span class="gl">59</span>
+                          </div>
+
+                          <!-- Contenu colorisé (theme veilHighlight) -->
+                          <div class="xtr-cm-code">
+<span class="cm-line"><span class="tk-com">// Hôte React pour CodeMirror 6 — thème Celestial Veil, langages, LSP.</span></span>
+<span class="cm-line"><span class="tk-kw">import</span> { <span class="tk-var">useEffect</span>, <span class="tk-var">useRef</span>, <span class="tk-var">forwardRef</span> } <span class="tk-kw">from</span> <span class="tk-str">"react"</span>;</span>
+<span class="cm-line"><span class="tk-kw">import</span> { <span class="tk-type">EditorView</span>, <span class="tk-var">lineNumbers</span>, <span class="tk-var">keymap</span> } <span class="tk-kw">from</span> <span class="tk-str">"@codemirror/view"</span>;</span>
+<span class="cm-line"><span class="tk-kw">import</span> { <span class="tk-var">veilHighlight</span>, <span class="tk-var">veilTheme</span> } <span class="tk-kw">from</span> <span class="tk-str">"./theme"</span>;</span>
+<span class="cm-line"> </span>
+<span class="cm-line"><span class="tk-kw">interface</span> <span class="tk-type">EditorProps</span> {</span>
+<span class="cm-line active">  <span class="tk-prop">path</span><span class="tk-op">:</span> <span class="tk-type">string</span>;</span>
+<span class="cm-line">  <span class="tk-prop">value</span><span class="tk-op">:</span> <span class="tk-type">string</span>;</span>
+<span class="cm-line">  <span class="tk-prop">wordWrap</span><span class="tk-op">?:</span> <span class="tk-type">boolean</span>;</span>
+<span class="cm-line">  <span class="tk-prop">minimap</span><span class="tk-op">?:</span> <span class="tk-type">boolean</span>;</span>
+<span class="cm-line">  <span class="tk-prop">onChange</span><span class="tk-op">:</span> (<span class="tk-var">v</span><span class="tk-op">:</span> <span class="tk-type">string</span>) <span class="tk-op">=&gt;</span> <span class="tk-type">void</span>;</span>
+<span class="cm-line">}</span>
+<span class="cm-line"> </span>
+<span class="cm-line"><span class="tk-kw">export</span> <span class="tk-kw">const</span> <span class="tk-var">CodeMirrorEditor</span> <span class="tk-op">=</span> <span class="tk-fn">forwardRef</span>(<span class="tk-op">(</span><span class="tk-var">props</span><span class="tk-op">,</span> <span class="tk-var">ref</span><span class="tk-op">)</span> <span class="tk-op">=&gt;</span> {</span>
+<span class="cm-line">  <span class="tk-kw">const</span> <span class="tk-var">host</span> <span class="tk-op">=</span> <span class="tk-fn">useRef</span><span class="tk-op">&lt;</span><span class="tk-type">HTMLDivElement</span> <span class="tk-op">|</span> <span class="tk-kw">null</span><span class="tk-op">&gt;</span>(<span class="tk-kw">null</span>);</span>
+<span class="cm-line">  <span class="tk-kw">const</span> <span class="tk-var">viewRef</span> <span class="tk-op">=</span> <span class="tk-fn">useRef</span><span class="tk-op">&lt;</span><span class="tk-type">EditorView</span> <span class="tk-op">|</span> <span class="tk-kw">null</span><span class="tk-op">&gt;</span>(<span class="tk-kw">null</span>);</span>
+<span class="cm-line"> </span>
+<span class="cm-line">  <span class="tk-fn">useEffect</span>(() <span class="tk-op">=&gt;</span> {</span>
+<span class="cm-line">    <span class="tk-kw">if</span> (<span class="tk-op">!</span><span class="tk-var">host</span>.<span class="tk-prop">current</span>) <span class="tk-ctl">return</span>;</span>
+<span class="cm-line">    <span class="tk-kw">const</span> <span class="tk-var">view</span> <span class="tk-op">=</span> <span class="tk-kw">new</span> <span class="tk-type">EditorView</span>({</span>
+<span class="cm-line">      <span class="tk-prop">doc</span><span class="tk-op">:</span> <span class="tk-var">props</span>.<span class="tk-prop">value</span>,</span>
+<span class="cm-line">      <span class="tk-prop">parent</span><span class="tk-op">:</span> <span class="tk-var">host</span>.<span class="tk-prop">current</span>,</span>
+<span class="cm-line">      <span class="tk-prop">extensions</span><span class="tk-op">:</span> [<span class="tk-var">lineNumbers</span>(), <span class="tk-var">veilTheme</span>, <span class="tk-var">veilHighlight</span>],</span>
+<span class="cm-line">    });</span>
+<span class="cm-line">    <span class="tk-var">viewRef</span>.<span class="tk-prop">current</span> <span class="tk-op">=</span> <span class="tk-var">view</span>;</span>
+<span class="cm-line">    <span class="tk-ctl">return</span> () <span class="tk-op">=&gt;</span> <span class="tk-var">view</span>.<span class="tk-fn">destroy</span>();</span>
+<span class="cm-line">  }, [<span class="tk-var">props</span>.<span class="tk-prop">path</span>]);</span>
+<span class="cm-line"> </span>
+<span class="cm-line">  <span class="tk-ctl">return</span> <span class="tk-op">&lt;</span><span class="tk-type">div</span> <span class="tk-prop">ref</span><span class="tk-op">=</span>{<span class="tk-var">host</span>} <span class="tk-prop">className</span><span class="tk-op">=</span><span class="tk-str">"cm-host"</span> <span class="tk-op">/&gt;</span>;</span>
+<span class="cm-line">});</span>
+                          </div>
+                        </div>
+
+                        <!-- Minimap (vue miniature du fichier) -->
+                        <div class="xtr-minimap" aria-hidden="true">
+                          <div class="mm-line c"></div><div class="mm-line k" style="width:70%"></div>
+                          <div class="mm-line k" style="width:88%"></div><div class="mm-line k" style="width:82%"></div>
+                          <div class="mm-line" style="width:30%"></div>
+                          <div class="mm-line k" style="width:46%"></div><div class="mm-line" style="width:64%"></div>
+                          <div class="mm-line" style="width:58%"></div><div class="mm-line" style="width:60%"></div>
+                          <div class="mm-line" style="width:72%"></div><div class="mm-line" style="width:20%"></div>
+                          <div class="mm-line" style="width:30%"></div>
+                          <div class="mm-line k" style="width:90%"></div><div class="mm-line" style="width:54%"></div>
+                          <div class="mm-line" style="width:52%"></div><div class="mm-line" style="width:30%"></div>
+                          <div class="mm-line k" style="width:40%"></div><div class="mm-line" style="width:36%"></div>
+                          <div class="mm-line k" style="width:62%"></div><div class="mm-line" style="width:74%"></div>
+                          <div class="mm-line" style="width:78%"></div><div class="mm-line" style="width:50%"></div>
+                          <div class="mm-line" style="width:44%"></div><div class="mm-line" style="width:30%"></div>
+                          <div class="mm-line k" style="width:40%"></div><div class="mm-line s" style="width:84%"></div>
+                          <div class="mm-line" style="width:24%"></div>
+                          <div class="mm-view"></div>
+                        </div>
+
+                      </div>
+                    </div>
+
+                    <!-- Dock bas ouvert : onglets bash·1 / agent / output / problems -->
+                    <div class="xtr-dock-area">
+                      <div class="dock dock-bottom">
+                        <div class="dock-chrome">
+                          <div class="dock-drag" title="Drag to dock to a different edge"></div>
+                          <div style="flex:1"></div>
+                          <div class="dock-actions">
+                            <button class="dock-act" title="Split"><span class="ic" data-ic="diff" data-size="13"></span></button>
+                            <button class="dock-act" title="Maximize">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg>
+                            </button>
+                          </div>
+                        </div>
+                        <div class="dock-body">
+                          <div class="dock-pane">
+                            <div class="dock-tabs">
+                              <button class="dock-tab kind-term active"><span class="led"></span><span>bash · 1</span><span class="x">×</span></button>
+                              <button class="dock-tab kind-agent"><span class="led"></span><span>agent</span><span class="x">×</span></button>
+                              <button class="dock-tab kind-output"><span class="led"></span><span>output</span><span class="x">×</span></button>
+                              <button class="dock-tab kind-problems"><span class="led"></span><span>problems</span><span class="x">×</span></button>
+                              <button class="dock-tab-add" title="New panel">+</button>
+                            </div>
+                            <!-- Terminal actif (bash·1) -->
+                            <div style="flex:1;min-height:0;background:rgba(8,6,16,0.45);font-family:var(--font-mono);font-size:13px;line-height:1.55;color:var(--on-surface);padding:8px 12px;overflow:hidden">
+<div style="color:var(--on-surface-variant)"><span style="color:var(--tertiary)">~/shugu-forge</span> <span style="color:var(--primary)">claude/youthful-keller-593caf</span> $ pnpm tauri dev</div>
+<div style="color:var(--on-surface-muted)">  VITE v5.4.10  ready in 612 ms</div>
+<div style="color:var(--on-surface-muted)">  ➜  Local:   http://localhost:1420/</div>
+<div style="color:var(--success)">  ✓ webview reloaded · HMR /src/features/code/CodeMirrorEditor.tsx</div>
+<div style="color:var(--on-surface-muted)">    Compiling shugu-forge v0.4.0 (src-tauri)</div>
+<div style="color:var(--success)">    Finished `dev` profile in 18.42s</div>
+<div style="color:var(--on-surface-variant)"><span style="color:var(--tertiary)">~/shugu-forge</span> <span style="color:var(--primary)">claude/youthful-keller-593caf</span> $ <span style="background:var(--primary);color:#080610;width:8px;display:inline-block">&nbsp;</span></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Widget d'édition AI inline ancré à la sélection (Cmd+K, état preview) -->
+                  <div class="ai-edit-widget" style="position:absolute;left:280px;top:150px">
+                    <div class="ai-edit-row">
+                      <span class="ai-edit-spark">✦</span>
+                      <span class="ai-edit-label">Revois le diff, puis :</span>
+                    </div>
+                    <div class="ai-edit-actions">
+                      <button class="ai-edit-btn primary">Accepter ⏎</button>
+                      <button class="ai-edit-btn">Rejeter ⎋</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panneau Outline (symboles du fichier) -->
+                <div class="outline-panel scroll">
+                  <div class="outline-panel__head">Outline</div>
+                  <div class="outline-panel__list">
+                    <button class="outline-panel__item">
+                      <span class="outline-panel__kind" style="color:var(--primary)">interface</span>
+                      <span class="outline-panel__name">EditorProps</span>
+                    </button>
+                    <button class="outline-panel__item">
+                      <span class="outline-panel__kind" style="color:var(--tertiary)">fn</span>
+                      <span class="outline-panel__name">CodeMirrorEditor</span>
+                    </button>
+                    <button class="outline-panel__item" style="padding-left:22px">
+                      <span class="outline-panel__kind" style="color:var(--tertiary)">fn</span>
+                      <span class="outline-panel__name">buildExtensions</span>
+                    </button>
+                    <button class="outline-panel__item" style="padding-left:22px">
+                      <span class="outline-panel__kind" style="color:var(--tertiary)">fn</span>
+                      <span class="outline-panel__name">onContextMenu</span>
+                    </button>
+                    <button class="outline-panel__item">
+                      <span class="outline-panel__kind" style="color:var(--secondary)">class</span>
+                      <span class="outline-panel__name">VeilEditorHandle</span>
+                    </button>
+                    <button class="outline-panel__item">
+                      <span class="outline-panel__kind" style="color:var(--primary-dim)">type</span>
+                      <span class="outline-panel__name">CodeMirrorEditorHandle</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Status bar : branche · diff · UTF-8 · langage · LSP · curseur -->
+              <div class="statusbar">
+                <span class="item branch">claude/youthful-keller-593caf</span>
+                <span class="item git">+128 −34</span>
+                <span class="item">UTF-8</span>
+                <span class="item">typescript</span>
+                <span class="item lsp-status" style="color:var(--success)">● typescript : prêt</span>
+                <span class="spacer"></span>
+                <span class="item">● unsaved</span>
+                <span class="item">Ln 37, Col 18</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

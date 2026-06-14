@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Réglages · Mascot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail : gear actif (Settings) -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn active" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Side panel : SideSettings -->
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head">
+            <div class="side-title">Settings</div>
+          </div>
+          <div class="side-list scroll">
+            <div class="side-item"><span class="label">General</span></div>
+            <div class="side-item"><span class="label">Account &amp; Profile</span></div>
+            <div class="side-item"><span class="label">Connections</span></div>
+            <div class="side-item"><span class="label">Interface &amp; Display</span></div>
+            <div class="side-item"><span class="label">Models &amp; Keys</span></div>
+            <div class="side-item"><span class="label">Image Generation</span></div>
+            <div class="side-item"><span class="label">Editor</span></div>
+            <div class="side-item active"><span class="label">Mascot</span></div>
+            <div class="side-item"><span class="label">Keyboard shortcuts</span></div>
+            <div class="side-item"><span class="label">Privacy</span></div>
+            <div class="side-item"><span class="label">About</span></div>
+          </div>
+        </aside>
+        <div class="side-resize" title="Drag to resize"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Settings</div>
+          <div class="content-sub">mascot</div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="content-body">
+
+          <!-- MascotCalibration -->
+          <div class="settings-shell scroll">
+            <div class="settings-inner">
+              <div class="setting-section">
+                <h3>Mascot — calibration du snap</h3>
+                <p class="sub">
+                  Ajuste l'emplacement du chibi visible dans son cadre 240×240 transparent.
+                  Chaque slider correspond à un côté du chibi. Drag la mascotte vers un bord
+                  d'écran pendant que tu ajustes — la fenêtre mascot se met à jour en direct
+                  (cross-window via <code>storage</code> event).
+                </p>
+
+                <div class="setting-row">
+                  <div class="info">
+                    <div class="label">Gauche — CHIBI_LEFT</div>
+                    <div class="desc">Augmente pour coller plus près du bord gauche. Default 32.</div>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center">
+                    <input type="range" class="slider" min="-100" max="300" value="32" style="width:180px"/>
+                    <input type="number" value="32" style="width:62px; padding:4px 6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:inherit; font-family:var(--font-mono); font-size:12px; text-align:right"/>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="info">
+                    <div class="label">Droite — CHIBI_RIGHT</div>
+                    <div class="desc">Diminue pour coller plus près du bord droit. Default 124.</div>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center">
+                    <input type="range" class="slider" min="-100" max="300" value="124" style="width:180px"/>
+                    <input type="number" value="124" style="width:62px; padding:4px 6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:inherit; font-family:var(--font-mono); font-size:12px; text-align:right"/>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="info">
+                    <div class="label">Haut — CHIBI_TOP</div>
+                    <div class="desc">Augmente pour coller plus près du bord haut. Default 19.</div>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center">
+                    <input type="range" class="slider" min="-100" max="300" value="19" style="width:180px"/>
+                    <input type="number" value="19" style="width:62px; padding:4px 6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:inherit; font-family:var(--font-mono); font-size:12px; text-align:right"/>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="info">
+                    <div class="label">Bas — CHIBI_BOTTOM</div>
+                    <div class="desc">Diminue pour coller plus près du bord bas. Default 156.</div>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center">
+                    <input type="range" class="slider" min="-100" max="300" value="156" style="width:180px"/>
+                    <input type="number" value="156" style="width:62px; padding:4px 6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:inherit; font-family:var(--font-mono); font-size:12px; text-align:right"/>
+                  </div>
+                </div>
+
+                <div class="setting-row">
+                  <div class="info">
+                    <div class="label">Snap threshold</div>
+                    <div class="desc">Distance d'activation du snap en CSS px. Plus c'est grand, plus la zone d'aimantation est large. Default 80.</div>
+                  </div>
+                  <div style="display:flex; gap:10px; align-items:center">
+                    <input type="range" class="slider" min="20" max="300" value="80" style="width:180px"/>
+                    <input type="number" value="80" style="width:62px; padding:4px 6px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:4px; color:inherit; font-family:var(--font-mono); font-size:12px; text-align:right"/>
+                  </div>
+                </div>
+
+                <div class="setting-row" style="margin-top:14px">
+                  <div class="info">
+                    <div class="label">Restaurer les défauts</div>
+                    <div class="desc">Remet les valeurs calibrées en M3-v6 par alpha-scan des sprites.</div>
+                  </div>
+                  <button class="lgb lgb-sm">Reset</button>
+                </div>
+
+                <div class="sub" style="margin-top:16px; font-family:var(--font-mono); font-size:11px">
+                  État courant : L=32 · R=124 · T=19 · B=156 · threshold=80
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Historique (LogPanel)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    /* ── xtr-* : LogPanel.tsx rend des lignes virtualisées avec styles INLINE
+       (shortOid primary, summary, author + temps relatif). Reproduit fidèlement.
+       Le mini "graphe" à gauche est un ajout illustratif (la source n'en a pas
+       — c'est une liste plate). */
+    .xtr-dim { filter: blur(1.5px) brightness(.7); pointer-events: none; user-select: none; }
+    .xtr-scrim {
+      position: fixed; inset: 0; z-index: 9500;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.55); backdrop-filter: blur(4px);
+    }
+    .xtr-modal {
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, rgba(20,16,38,0.96), rgba(12,10,24,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    .xtr-modal-head {
+      padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .xtr-modal-title { flex: 1; font-weight: 600; }
+
+    /* Ligne de commit (LogPanel virtual row) */
+    .xtr-log-row {
+      display: flex; gap: 10px;
+      padding: 6px 12px; cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    /* mini-graphe (rail + noeud) */
+    .xtr-log-graph {
+      position: relative; width: 16px; flex-shrink: 0;
+    }
+    .xtr-log-graph::before {
+      content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+      width: 2px; background: rgba(224,142,254,0.35);
+    }
+    .xtr-log-node {
+      position: absolute; left: 3px; top: 8px;
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      border: 2px solid #14101f;
+    }
+    .xtr-log-row.merge .xtr-log-node { background: var(--tertiary); box-shadow: 0 0 8px var(--tertiary); }
+    .xtr-log-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+    .xtr-log-top { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+    .xtr-log-oid { font-family: var(--font-mono); font-size: 10px; color: var(--primary); width: 56px; flex-shrink: 0; }
+    .xtr-log-sum { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xtr-log-bot {
+      display: flex; gap: 6px; font-size: 10px;
+      color: var(--on-surface-muted); font-family: var(--font-mono);
+    }
+    .xtr-log-author { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  </div>
+
+  <!-- Shell git atténué -->
+  <div class="window xtr-dim" aria-hidden="true">
+    <div class="titlebar">
+      <div class="traffic"><button class="dot close"></button><button class="dot min"></button><button class="dot max"></button></div>
+      <button class="tb-action tb-side-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg></button>
+      <div class="brand"><div class="brand-mark"></div><div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div></div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search"><span class="ic" data-ic="search" data-size="13"></span><span>Search files, commands, generations…</span><span class="kbd">⌘K</span></div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+    <div class="main">
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span></button>
+        <button class="rail-btn active" aria-label="Source Control"><span class="ic" data-ic="git"></span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span></button>
+          <button class="rail-avatar">SH</button>
+        </div>
+      </nav>
+      <div class="side-wrap" style="width:288px">
+        <aside class="side"><div class="side-head"><div class="side-title">Source Control</div></div><div class="side-list scroll"></div></aside>
+        <div class="side-resize"></div>
+      </div>
+      <div class="content">
+        <div class="content-head"><div class="content-title">Source Control</div><div class="content-sub">historique des commits</div></div>
+        <div class="content-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODALE : LogPanel ─────────────────────────────────────── -->
+  <div class="xtr-scrim">
+    <div class="xtr-modal" style="width:min(720px, 92vw); height:min(560px, 85vh)">
+      <div class="xtr-modal-head">
+        <span class="ic" data-ic="history" data-size="14"></span>
+        <div class="xtr-modal-title">Historique — claude/youthful-keller-593caf</div>
+        <button class="lgb lgb-sm" title="Close" style="padding:4px 8px"><span class="ic" data-ic="x" data-size="11"></span></button>
+      </div>
+
+      <div class="scroll" style="flex:1;overflow:auto;position:relative">
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">8e466d2</span><span class="xtr-log-sum">🔧 fix(agent): garde-fou advisor sur transcript vide (revue)</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Shugu Forge</span><span>2h ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">b9bbfe6</span><span class="xtr-log-sum">✨ feat(agent): outil advisor in-loop, provider-agnostique</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Shugu Forge</span><span>5h ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item merge">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">54dbf46</span><span class="xtr-log-sum">🔀 merge: mémoire conversation + web_search + gate advisor</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Shugu Forge</span><span>8h ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">c7300ca</span><span class="xtr-log-sum">✨ feat(agent): mémoire de conversation + recherche sémantique</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Shugu Forge</span><span>1d ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">4dfd082</span><span class="xtr-log-sum">🔧 fix(chat): durcit le mode Plan (revue indépendante)</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Sylvain Rafaillac</span><span>2d ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">a1f0c33</span><span class="xtr-log-sum">🎨 feat(ui): sélecteur de mode Chat/Plan/Agent dans le composer</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Shugu Forge</span><span>3d ago</span></div>
+          </div>
+        </div>
+
+        <div class="xtr-log-row side-item">
+          <div class="xtr-log-graph"><span class="xtr-log-node"></span></div>
+          <div class="xtr-log-main">
+            <div class="xtr-log-top"><span class="xtr-log-oid">7b22e1d</span><span class="xtr-log-sum">⚡ perf(index): indexeur vectoriel flat, cap 5000 contourné</span></div>
+            <div class="xtr-log-bot"><span class="xtr-log-author">Sylvain Rafaillac</span><span>4d ago</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

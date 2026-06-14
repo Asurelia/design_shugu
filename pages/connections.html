@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Connexions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail : gear actif (Settings) -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn active" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Side panel : SideSettings -->
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head">
+            <div class="side-title">Settings</div>
+          </div>
+          <div class="side-list scroll">
+            <div class="side-item"><span class="label">General</span></div>
+            <div class="side-item"><span class="label">Account &amp; Profile</span></div>
+            <div class="side-item active"><span class="label">Connections</span></div>
+            <div class="side-item"><span class="label">Interface &amp; Display</span></div>
+            <div class="side-item"><span class="label">Models &amp; Keys</span></div>
+            <div class="side-item"><span class="label">Image Generation</span></div>
+            <div class="side-item"><span class="label">Editor</span></div>
+            <div class="side-item"><span class="label">Mascot</span></div>
+            <div class="side-item"><span class="label">Keyboard shortcuts</span></div>
+            <div class="side-item"><span class="label">Privacy</span></div>
+            <div class="side-item"><span class="label">About</span></div>
+          </div>
+        </aside>
+        <div class="side-resize" title="Drag to resize"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Connections</div>
+          <div class="content-sub">API keys &amp; external tools</div>
+          <div style="flex:1"></div>
+        </div>
+        <div class="content-body">
+
+          <!-- ConnectionsView -->
+          <div class="settings-shell scroll">
+            <div class="settings-inner">
+              <div class="setting-section">
+                <h3>Connections</h3>
+                <p class="sub">Branche tes outils externes. Les clés API sont stockées dans le keychain natif de l'OS (Windows Credential Manager, macOS Keychain, Linux Secret Service). Les endpoints et IDs non-secrets vont dans la base SQLite locale.</p>
+
+                <!-- Onglets : AI Providers actif -->
+                <div class="conn-tabs">
+                  <button class="conn-tab-btn on">AI Providers</button>
+                  <button class="conn-tab-btn">Dev tools</button>
+                  <button class="conn-tab-btn">Serveurs MCP</button>
+                  <button class="conn-tab-btn">Image services</button>
+                  <button class="conn-tab-btn">Storage</button>
+                </div>
+
+                <div class="connections-grid">
+
+                  <!-- Anthropic -->
+                  <div class="conn-card connected">
+                    <div class="conn-head">
+                      <div class="conn-logo" style="background:#d97757; color:rgba(0,0,0,0.7)">A</div>
+                      <div class="conn-info">
+                        <div class="conn-name">Anthropic</div>
+                        <div class="conn-meta">Claude / Shugu models</div>
+                      </div>
+                      <span class="conn-status connected">connected · 6 models</span>
+                    </div>
+                    <div class="conn-field">
+                      <label>API key <span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--success);letter-spacing:.5px;text-transform:uppercase">✓ saved</span></label>
+                      <div class="input">
+                        <input type="password" value="••••••••••••••••••••" placeholder="•••••••• (stored — click Reveal to show)"/>
+                        <button title="Show"><span class="ic" data-ic="search" data-size="12"></span></button>
+                      </div>
+                    </div>
+                    <div class="conn-actions">
+                      <button class="lgb lgb-sm lgb-primary"><span class="ic" data-ic="sparkle" data-size="11"></span> Save</button>
+                      <button class="lgb lgb-sm">Disconnect</button>
+                      <span style="flex:1"></span>
+                    </div>
+                  </div>
+
+                  <!-- OpenAI -->
+                  <div class="conn-card">
+                    <div class="conn-head">
+                      <div class="conn-logo" style="background:#10a37f; color:rgba(0,0,0,0.7)">O</div>
+                      <div class="conn-info">
+                        <div class="conn-name">OpenAI</div>
+                        <div class="conn-meta">GPT-4o, o1, embeddings</div>
+                      </div>
+                      <span class="conn-status disconnected">disconnected</span>
+                    </div>
+                    <div class="conn-field">
+                      <label>API key</label>
+                      <div class="input">
+                        <input type="password" value="" placeholder="sk-…"/>
+                        <button title="Show"><span class="ic" data-ic="search" data-size="12"></span></button>
+                      </div>
+                    </div>
+                    <div class="conn-field">
+                      <label>Org ID</label>
+                      <div class="input"><input type="text" value="" placeholder="org-…"/></div>
+                    </div>
+                    <div class="conn-actions">
+                      <button class="lgb lgb-sm lgb-primary"><span class="ic" data-ic="sparkle" data-size="11"></span> Save</button>
+                      <span style="flex:1"></span>
+                    </div>
+                  </div>
+
+                  <!-- MiniMax -->
+                  <div class="conn-card connected">
+                    <div class="conn-head">
+                      <div class="conn-logo" style="background:#ff4d4f; color:rgba(0,0,0,0.7)">M</div>
+                      <div class="conn-info">
+                        <div class="conn-name">MiniMax</div>
+                        <div class="conn-meta">OpenAI-compat · texte (vidéo/voix via MCP)</div>
+                      </div>
+                      <span class="conn-status connected">connected · 4 models</span>
+                    </div>
+                    <div class="conn-field">
+                      <label>API key <span style="margin-left:8px;font-size:10px;font-weight:600;color:var(--success);letter-spacing:.5px;text-transform:uppercase">✓ saved</span></label>
+                      <div class="input">
+                        <input type="password" value="••••••••••••••••" placeholder="•••"/>
+                        <button title="Show"><span class="ic" data-ic="search" data-size="12"></span></button>
+                      </div>
+                    </div>
+                    <div class="conn-field">
+                      <label>Modèle par défaut</label>
+                      <div class="input"><input type="text" value="MiniMax-M3" placeholder="MiniMax-M2.1 (requis si la liste auto échoue)"/></div>
+                    </div>
+                    <div class="conn-actions">
+                      <button class="lgb lgb-sm lgb-primary"><span class="ic" data-ic="sparkle" data-size="11"></span> Save</button>
+                      <button class="lgb lgb-sm">Disconnect</button>
+                      <span style="flex:1"></span>
+                    </div>
+                  </div>
+
+                  <!-- OpenAI Codex + CodexUsage -->
+                  <div class="conn-card connected">
+                    <div class="conn-head">
+                      <div class="conn-logo" style="background:#10a37f; color:rgba(0,0,0,0.7)">C</div>
+                      <div class="conn-info">
+                        <div class="conn-name">OpenAI Codex</div>
+                        <div class="conn-meta">Abonnement ChatGPT (CLI)</div>
+                      </div>
+                      <span class="conn-status connected">connecté</span>
+                    </div>
+                    <div style="font-size:11px; color:var(--on-surface-muted); line-height:1.5; margin:6px 0">
+                      ✓ Connecté via ton abonnement ChatGPT (aucune clé API, aucun token facturé en plus).<br>
+                      <span style="opacity:.7">Binaire : <code>C:\Users\vincent\AppData\Roaming\npm\codex.cmd</code></span>
+                    </div>
+                    <label style="display:flex; align-items:flex-start; gap:8px; font-size:11px; color:var(--on-surface); margin:6px 0; cursor:pointer">
+                      <input type="checkbox" style="margin-top:2px"/>
+                      <span>
+                        Compte Codex dédié à Shugu
+                        <span style="display:block; color:var(--on-surface-muted); font-size:10px">Partagé avec ton terminal (login ~/.codex global).</span>
+                      </span>
+                    </label>
+                    <label style="display:flex; align-items:center; gap:8px; font-size:11px; color:var(--on-surface); margin:4px 0; cursor:pointer">
+                      <input type="checkbox" checked/>
+                      Proposer Codex dans le sélecteur de modèles du chat
+                    </label>
+
+                    <!-- CodexUsage : quota réel OpenAI + estimation locale -->
+                    <div style="margin-top:10px">
+                      <div style="display:flex; gap:14px; padding:10px 12px; border-radius:8px; background:rgba(16,163,127,0.06); border:1px solid rgba(16,163,127,0.22); margin-bottom:8px">
+                        <div style="flex:1">
+                          <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--on-surface-muted); margin-bottom:3px"><span>Quota 5h</span><span>reset dans 3h</span></div>
+                          <div style="height:8px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden"><div style="width:38%; height:100%; background:#10a37f"></div></div>
+                          <div style="font-size:11px; font-weight:700; color:var(--on-surface); margin-top:3px">38% <span style="font-size:10px; font-weight:400; color:var(--on-surface-muted)">utilisé</span></div>
+                        </div>
+                        <div style="flex:1">
+                          <div style="display:flex; justify-content:space-between; font-size:10.5px; color:var(--on-surface-muted); margin-bottom:3px"><span>Quota hebdo</span><span>reset dans 4j</span></div>
+                          <div style="height:8px; border-radius:99px; background:rgba(255,255,255,0.08); overflow:hidden"><div style="width:61%; height:100%; background:#10a37f"></div></div>
+                          <div style="font-size:11px; font-weight:700; color:var(--on-surface); margin-top:3px">61% <span style="font-size:10px; font-weight:400; color:var(--on-surface-muted)">utilisé</span></div>
+                        </div>
+                      </div>
+                      <div style="font-size:10.5px; color:var(--on-surface-muted); margin-bottom:4px">Consommation locale (détail tokens)</div>
+                      <div style="display:flex; gap:8px">
+                        <div style="flex:1; padding:10px 12px; border-radius:8px; background:rgba(16,163,127,0.06); border:1px solid rgba(16,163,127,0.22)">
+                          <div style="font-size:10.5px; color:var(--on-surface-muted); margin-bottom:4px">5 dernières heures</div>
+                          <div style="font-size:18px; font-weight:700; color:var(--on-surface)">842k <span style="font-size:11px; font-weight:400; color:var(--on-surface-muted)">tokens</span></div>
+                          <div style="font-size:10.5px; color:var(--on-surface-muted); margin-top:2px">7 runs</div>
+                        </div>
+                        <div style="flex:1; padding:10px 12px; border-radius:8px; background:rgba(16,163,127,0.06); border:1px solid rgba(16,163,127,0.22)">
+                          <div style="font-size:10.5px; color:var(--on-surface-muted); margin-bottom:4px">7 derniers jours</div>
+                          <div style="font-size:18px; font-weight:700; color:var(--on-surface)">12M <span style="font-size:11px; font-weight:400; color:var(--on-surface-muted)">tokens</span></div>
+                          <div style="font-size:10.5px; color:var(--on-surface-muted); margin-top:2px">58 runs</div>
+                        </div>
+                      </div>
+                      <div style="margin-top:10px; font-size:10px; color:var(--on-surface-muted); line-height:1.5; opacity:.85">
+                        Le <b>quota réel</b> (% utilisé + reset) vient directement d'OpenAI via l'app-server. Les <b>tokens par run</b> ci-dessous sont exacts (rapportés par Codex) ; le total par fenêtre reste une estimation locale, indicative.
+                      </div>
+                    </div>
+
+                    <div class="conn-actions">
+                      <button class="lgb lgb-sm"><span class="ic" data-ic="x" data-size="11"></span> Se déconnecter</button>
+                      <button class="lgb lgb-sm"><span class="ic" data-ic="check" data-size="11"></span> Vérifier</button>
+                    </div>
+                  </div>
+
+                  <!-- Add custom provider -->
+                  <div class="conn-add-card">
+                    <span class="plus"><span class="ic" data-ic="plus" data-size="18"></span></span>
+                    <div class="t">Add custom provider</div>
+                    <div class="s">OpenAI-compatible endpoint, vLLM, LM Studio, Together AI, custom router…</div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

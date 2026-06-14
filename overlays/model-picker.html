@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Sélecteur de modèle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless (shell atténué derrière l'overlay) ──── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail -->
+      <nav class="rail">
+        <button class="rail-btn active" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Side panel (atténué) -->
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head">
+            <div class="side-title">Conversations</div>
+            <button class="side-new"><span class="ic" data-ic="plus" data-size="11"></span> New</button>
+          </div>
+          <div class="side-list scroll">
+            <div class="side-section-label">Today</div>
+            <div class="side-item active"><span class="ic" data-ic="chat" data-size="13"></span><span class="label">Refonte du panneau Agents</span><span class="meta">14:02</span></div>
+            <div class="side-item"><span class="ic" data-ic="chat" data-size="13"></span><span class="label">Bug worktree partagé</span><span class="meta">11:47</span></div>
+          </div>
+        </aside>
+        <div class="side-resize" title="Drag to resize"></div>
+      </div>
+
+      <!-- Content : chat avec composer en bas, picker déployé au-dessus -->
+      <div class="content">
+        <div class="content-body" style="position:relative">
+          <div class="cx">
+            <div class="cx-head">
+              <span class="dot"></span>
+              <span class="title">shugu-forge</span>
+              <span style="opacity:.4">·</span>
+              <span>6 messages</span>
+            </div>
+            <div class="cx-feed scroll">
+              <div class="cx-feed-inner"></div>
+            </div>
+
+            <!-- Composer : le chip model est ouvert (ModelPicker déployé) -->
+            <div class="cx-composer-wrap">
+              <div class="cx-composer">
+                <textarea class="cx-composer-input" placeholder="Demander des modifications de suivi…" rows="1"></textarea>
+                <div class="cx-composer-bar">
+                  <button class="cx-tool" title="Joindre une image"><span class="ic" data-ic="attach" data-size="15"></span></button>
+                  <button class="cx-tool" title="Capture d'écran"><span class="ic" data-ic="camera" data-size="15"></span></button>
+                  <button class="cx-tool" title="Mode image"><span class="ic" data-ic="image" data-size="15"></span></button>
+                  <button class="cx-tool" title="Voix"><span class="ic" data-ic="mic" data-size="15"></span></button>
+                  <div class="cx-spacer"></div>
+
+                  <!-- ModelPicker (composer-model) déployé : .model-pop s'ouvre vers le haut -->
+                  <span style="position:relative; min-width:0">
+                    <button class="composer-model" title="Switch model">
+                      <span class="live"></span>
+                      <span class="name">shugu-opus-4-8</span>
+                      <span class="ic" data-ic="down" data-size="10"></span>
+                    </button>
+                    <div class="model-pop">
+                      <div class="model-pop-group">Anthropic</div>
+                      <button class="model-pop-item on">
+                        <span class="name">shugu-opus-4-8</span>
+                        <span class="meta">anthropic</span>
+                        <span class="check">✓</span>
+                      </button>
+                      <button class="model-pop-item">
+                        <span class="name">shugu-sonnet-4-5</span>
+                        <span class="meta">anthropic</span>
+                      </button>
+                      <button class="model-pop-item">
+                        <span class="name">shugu-haiku-4-5</span>
+                        <span class="meta">anthropic</span>
+                      </button>
+
+                      <div class="model-pop-group">MiniMax</div>
+                      <button class="model-pop-item">
+                        <span class="name">MiniMax-M3</span>
+                        <span class="meta">minimax</span>
+                      </button>
+                      <button class="model-pop-item">
+                        <span class="name">MiniMax-M2.1</span>
+                        <span class="meta">minimax</span>
+                      </button>
+
+                      <div class="model-pop-group">OpenAI Codex</div>
+                      <button class="model-pop-item">
+                        <span class="name">gpt-5-codex</span>
+                        <span class="meta">codex</span>
+                      </button>
+
+                      <div class="model-pop-group">llama.cpp</div>
+                      <button class="model-pop-item">
+                        <span class="name">Qwen3.5-Coder-30B</span>
+                        <span class="meta">llamacpp</span>
+                      </button>
+
+                      <!-- Providers non configurés (ligne d'info bas de pop) -->
+                      <div style="padding:6px 14px 8px; font-size:10px; color:var(--on-surface-muted)">
+                        Non configurés : OpenAI, Ollama, Mistral, Groq
+                      </div>
+
+                      <div class="model-pop-foot">
+                        <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="11"></span> Refresh</button>
+                        <span style="flex:1"></span>
+                        <button class="lgb lgb-sm">Close</button>
+                      </div>
+                    </div>
+                  </span>
+
+                  <button class="cx-send" title="Envoyer (↵)"><span class="ic" data-ic="send" data-size="14"></span></button>
+                </div>
+              </div>
+              <div class="cx-ctx-row">
+                <button class="cx-chip" title="Mode">Agent <span class="ic" data-ic="down" data-size="11"></span></button>
+                <button class="cx-chip" title="Espace de travail"><span class="ic" data-ic="folder" data-size="11"></span> shugu-forge</button>
+                <div class="cx-chip-spacer"></div>
+                <button class="cx-chip" title="Exécution locale (local-first)"><span class="ic" data-ic="shield" data-size="11"></span> local</button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

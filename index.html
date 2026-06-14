@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — UI/UX extraite (galerie)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --primary:#e08efe; --secondary:#fd6c9c; --tertiary:#81ecff;
+      --surface:#101020; --surface-container:#16162a; --surface-container-high:#1e1e2d;
+      --on:#ece8f5; --muted:#a5a0bf; --dim:#6e6a89; --line:rgba(255,255,255,.08);
+      --display:'Plus Jakarta Sans',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--body); color:var(--on); min-height:100vh;
+      background:
+        radial-gradient(ellipse 70% 50% at 15% 0%, rgba(180,100,220,.22), transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 30%, rgba(80,180,220,.16), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 110%, rgba(224,142,254,.10), transparent 70%),
+        linear-gradient(180deg,#070716 0%,#05050f 100%);
+      background-attachment:fixed;
+    }
+    header{max-width:1280px; margin:0 auto; padding:56px 32px 24px}
+    .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--tertiary); margin:0 0 10px}
+    h1{font-family:var(--display); font-weight:800; font-size:34px; margin:0 0 10px; letter-spacing:-.02em}
+    h1 .acc{background:linear-gradient(90deg,var(--primary),var(--tertiary)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .lede{color:var(--muted); font-size:15px; max-width:760px; line-height:1.6; margin:0}
+    .stats{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .stat{font-family:var(--mono); font-size:12px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:6px 12px; background:rgba(255,255,255,.02)}
+    .stat b{color:var(--on)}
+    main{max-width:1280px; margin:0 auto; padding:8px 32px 80px}
+    section{margin-top:40px}
+    .sec-head{display:flex; align-items:baseline; gap:12px; margin:0 0 16px; padding-bottom:10px; border-bottom:1px solid var(--line)}
+    .sec-head h2{font-family:var(--display); font-weight:700; font-size:19px; margin:0}
+    .sec-head .count{font-family:var(--mono); font-size:12px; color:var(--dim)}
+    .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:18px}
+    .card{
+      display:flex; flex-direction:column; text-decoration:none; color:inherit;
+      border:1px solid var(--line); border-radius:16px; overflow:hidden;
+      background:linear-gradient(180deg,rgba(20,18,38,.55),rgba(12,11,24,.65));
+      transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .card:hover{transform:translateY(-3px); border-color:rgba(224,142,254,.45); box-shadow:0 22px 50px -24px rgba(224,142,254,.45)}
+    .thumb{position:relative; height:188px; overflow:hidden; background:#05050f; border-bottom:1px solid var(--line)}
+    /* iframe rendue à 1280x800 puis réduite — vraie vignette vivante */
+    .thumb iframe{position:absolute; top:0; left:0; width:1280px; height:800px; border:0; transform:scale(.3125); transform-origin:top left; pointer-events:none}
+    .thumb .badge{position:absolute; top:10px; left:10px; z-index:2; font-family:var(--mono); font-size:10px; letter-spacing:.08em; text-transform:uppercase; padding:4px 8px; border-radius:6px; background:rgba(8,8,18,.7); border:1px solid var(--line); color:var(--tertiary); backdrop-filter:blur(6px)}
+    .cap{padding:13px 15px}
+    .cap .name{font-weight:600; font-size:14.5px; margin:0 0 3px}
+    .cap .desc{color:var(--muted); font-size:12.5px; line-height:1.45; margin:0}
+    footer{max-width:1280px; margin:0 auto; padding:0 32px 60px; color:var(--dim); font-size:12.5px; font-family:var(--mono); line-height:1.7}
+    footer code{color:var(--muted); background:rgba(255,255,255,.05); padding:1px 6px; border-radius:5px}
+    a.inl{color:var(--tertiary)}
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Shugu Forge · Celestial Veil + Liquid Glass</p>
+    <h1>Toute l'UI/UX, écran par écran — <span class="acc">prête pour Claude Design</span></h1>
+    <p class="lede">Chaque écran réel de l'app (React/TSX + Tauri) reconstruit en HTML statique éditable, avec le vrai CSS de l'app. Survole une carte pour la vignette vivante, clique pour ouvrir l'écran en plein.</p>
+    <div class="stats">
+      <span class="stat"><b>16</b> écrans</span>
+      <span class="stat"><b>19</b> overlays</span>
+      <span class="stat"><b>9</b> feuilles CSS réelles fusionnées</span>
+      <span class="stat"><b>44</b> icônes vectorielles</span>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="sec-head"><h2>Écrans principaux</h2><span class="count">16 pages</span></div>
+      <div class="grid" id="grid-pages"></div>
+    </section>
+    <section>
+      <div class="sec-head"><h2>Overlays · modales · palettes · menus</h2><span class="count">19 surfaces</span></div>
+      <div class="grid" id="grid-overlays"></div>
+    </section>
+  </main>
+
+  <footer>
+    Source de vérité visuelle : <code>assets/celestial-veil.css</code> (concat. des 9 feuilles réelles) + <code>assets/icons.js</code>.<br/>
+    Pour éditer dans Claude Design : ouvre n'importe quel <code>.html</code>. Les versions 100 % autonomes (CSS+icônes inlinés) se génèrent via <code>node bundle.mjs</code> → dossier <code>_bundled/</code>.<br/>
+    Convention &amp; règles de reconstruction : <a class="inl" href="CONVENTIONS.md">CONVENTIONS.md</a>.
+  </footer>
+
+  <script>
+    const PAGES = [
+      ["chat","Chat / Cockpit","Scène de conversation agent : fil, composer, chips de contexte, carte « fichiers modifiés »."],
+      ["code","Éditeur","CodeMirror, arbre de fichiers, onglets, breadcrumbs, outline, minimap, dock terminal."],
+      ["git","Source Control","SideGit (staged/changes), diff unifié coloré, branche courante."],
+      ["image","Image Studio","Paramètres de génération (prompt, ratio, seed, steps…) + aperçu."],
+      ["gallery","Gallery","Grille de générations, collections, méta."],
+      ["agents","Agents","Cartes d'agents : prompt + activité résumée + réponse finale."],
+      ["studio-create","Studio · Créer","Assistant 3 étapes : Découverte → Direction → Aperçu live."],
+      ["studio-projects","Studio · Projets","Grille de projets de design sauvegardés."],
+      ["studio-brand","Studio · Marque","Base de design, notes, références image épinglées."],
+      ["studio-inspiration","Studio · Inspiration","Catalogue de systèmes de design (master/detail, tokens)."],
+      ["settings","Réglages · General","SideSettings + section générale (toggles, sliders)."],
+      ["settings-models","Réglages · Modèles & Clés","Providers, clés API, ModelPicker, serveurs MCP."],
+      ["settings-mascot","Réglages · Mascotte","Calibration de la mascotte (sliders, position)."],
+      ["profile","Profil","Compte & infos personnelles."],
+      ["connections","Connexions","Clés API & outils externes, usage Codex."],
+      ["mascot","Mascotte (fenêtre flottante)","Fenêtre transparente : chibi + SpeechBubble + MascotNav."],
+    ];
+    const OVERLAYS = [
+      ["command-palette","Command Palette","⌘K — recherche de commandes/fichiers/vues."],
+      ["quick-open","Quick Open","⌘P — ouverture rapide de fichier (fuzzy)."],
+      ["find-in-files","Find in Files","⌘⇧F — recherche ripgrep, résultats groupés."],
+      ["recent-workspaces","Dossiers récents","Palette « Open Recent Folder… »."],
+      ["context-menu","Menu contextuel","Clic-droit : annoter / expliquer / réécrire."],
+      ["lsp-context-menu","Menu LSP","Go to definition, références, rename."],
+      ["inline-ai-edit","Édition AI inline","Widget de diff accept/reject sur sélection."],
+      ["tweaks-panel","Tweaks","Palette d'accents, blur glass, fond aurora."],
+      ["account-dropdown","Menu Compte","Dropdown avatar : tier, usage, navigation."],
+      ["model-picker","Sélecteur de modèle","Modèles groupés par provider."],
+      ["onboarding","Onboarding","Premier lancement : installation du modèle bundle."],
+      ["toast","Toasts","Notifications success / error / info."],
+      ["git-commit","Git · Commit","Dialogue de commit (message, staged, amend)."],
+      ["git-conflict","Git · Conflits","Résolution de conflits (ours / theirs / both)."],
+      ["git-log","Git · Historique","Log des commits + graphe."],
+      ["git-stash","Git · Stash","Liste des remises (apply / pop / view)."],
+      ["git-remote","Git · Remotes","Gestion des dépôts distants."],
+      ["git-branch-switcher","Git · Branches","Bascule de branche (local / distant)."],
+      ["review-dialog","Revue de code AI","Findings par sévérité."],
+    ];
+    function card(dir, slug, name, desc){
+      const a=document.createElement('a');
+      a.className='card'; a.href=dir+'/'+slug+'.html'; a.target='_blank'; a.rel='noopener';
+      a.innerHTML =
+        '<div class="thumb"><span class="badge">'+slug+'</span>'+
+        '<iframe loading="lazy" src="'+dir+'/'+slug+'.html" title="'+name+'" scrolling="no"></iframe></div>'+
+        '<div class="cap"><p class="name">'+name+'</p><p class="desc">'+desc+'</p></div>';
+      return a;
+    }
+    const gp=document.getElementById('grid-pages');
+    PAGES.forEach(([s,n,d])=>gp.appendChild(card('pages',s,n,d)));
+    const go=document.getElementById('grid-overlays');
+    OVERLAYS.forEach(([s,n,d])=>go.appendChild(card('overlays',s,n,d)));
+  </script>
+</body>
+</html>

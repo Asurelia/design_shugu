@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Mascotte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    /* Fenêtre mascotte = fenêtre Tauri SÉPARÉE, rendue transparente au niveau
+       OS (tauri.conf.json: transparent:true). Pas de .desktop / .window ici :
+       seul l'arbre React peint est visible. On force le fond transparent —
+       même politique que BASE/mascot.html (le vrai entry standalone). */
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background: transparent; overflow: hidden;
+    }
+    /* Cadre de prévisualisation : la fenêtre flottante est positionnée façon
+       coin bas-droite du bureau. (Aide visuelle pour l'édition — pas un
+       élément de l'app ; à retirer si gênant.) */
+    .xtr-mascot-stage {
+      position: fixed; inset: 0;
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      padding: 40px;
+    }
+    /* Placeholder du PNG chibi : la vraie image vit dans
+       public/assets/chibi/neutral.png. On la référence en relatif, avec un
+       repli dégradé si elle n'est pas accessible depuis ce dossier. */
+    .xtr-chibi-ph {
+      width: 100%; height: 100%;
+      border-radius: 44% 44% 46% 46% / 52% 52% 40% 40%;
+      background:
+        radial-gradient(circle at 38% 32%, #ffe1f3 0%, transparent 46%),
+        radial-gradient(circle at 62% 40%, #d8b4fe 0%, transparent 50%),
+        linear-gradient(160deg, #f5c8ff 0%, #b794f6 60%, #8b6cd9 100%);
+      box-shadow: inset 0 -10px 24px rgba(91,52,168,0.35), 0 0 0 2px rgba(255,255,255,0.25);
+      display: grid; place-items: center;
+      font-size: 34px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fenêtre flottante transparente — le float-shell est ancré en bas à droite -->
+  <div class="xtr-mascot-stage">
+    <div class="float-shell side-right" style="position:relative; right:auto; bottom:auto">
+
+      <!-- Bulle de parole (SpeechBubble) — au-dessus de la chibi -->
+      <div class="float-bubble mascot-bubble mascot-bubble--proud" role="status" aria-live="polite" title="Cliquer pour ouvrir l'agent">
+        <span class="mascot-bubble-text">J'ai fini de réduire le panneau Agents — clique pour voir le worker.</span>
+        <span class="mascot-bubble-tail" aria-hidden="true"></span>
+      </div>
+
+      <!-- Cluster = zone-cible de la mascotte (l'anchor) -->
+      <div class="float-cluster">
+        <div class="float-avatar-visual">
+          <div class="float-avatar-orbit">
+            <div class="float-avatar-flip">
+              <!-- Chibi (mood neutral). PNG réel : public/assets/chibi/neutral.png -->
+              <div class="chibi-mascot mood-neutral" style="width:240px; height:288px">
+                <img src="../../public/assets/chibi/neutral.png"
+                     alt="Shugu — Calme"
+                     width="240" height="288"
+                     draggable="false"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"/>
+                <div class="xtr-chibi-ph" style="display:none" aria-hidden="true">🙂</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="float-avatar-btn" aria-label="Mascotte Shugu — déplacer ou ouvrir le chat"></button>
+        <div class="float-avatar-glow"></div>
+      </div>
+
+      <!-- MascotNav : barre d'onglets unifiée (Chat · Historique · Agents · Cartes) -->
+      <div class="mascot-tabbar" style="margin-top:8px; background:rgba(20,16,38,0.82); border-radius:12px 12px 0 0; backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%); border:1px solid rgba(255,255,255,0.08)">
+        <div class="mascot-tablist" role="tablist" aria-label="Navigation mascotte">
+          <button type="button" role="tab" aria-selected="true" class="mascot-tab on">
+            <span class="ic" data-ic="chat" data-size="13"></span>
+            <span>Chat</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mascot-tab">
+            <span class="ic" data-ic="history" data-size="13"></span>
+            <span>Historique</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mascot-tab">
+            <span class="ic" data-ic="agent" data-size="13"></span>
+            <span>Agents</span>
+            <span class="mascot-tab-badge">2</span>
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="mascot-tab">
+            <span class="ic" data-ic="gallery" data-size="13"></span>
+            <span>Cartes</span>
+            <span class="mascot-tab-badge">4</span>
+          </button>
+        </div>
+        <button type="button" class="mascot-tab mascot-tab-new" title="Nouvelle conversation" aria-label="Nouvelle conversation">
+          <span class="ic" data-ic="plus" data-size="13"></span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

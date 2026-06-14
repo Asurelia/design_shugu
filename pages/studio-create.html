@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Studio · Créer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail : Studio actif -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn active" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Content : content-head Studio + StudioShell (sous-onglets) -->
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Studio</div>
+          <div class="content-sub">inspiration · génération · aperçu live</div>
+          <div style="flex:1"></div>
+        </div>
+
+        <div class="content-body">
+
+          <!-- StudioShell : sous-onglets + outlet -->
+          <div class="studio-root">
+            <div class="studio-subnav" role="tablist">
+              <button class="studio-subtab is-active" role="tab" aria-selected="true"><span class="ic" data-ic="sparkle" data-size="13"></span> Créer</button>
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="folder" data-size="13"></span> Projets</button>
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="image" data-size="13"></span> Marque</button>
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="palette" data-size="13"></span> Inspiration</button>
+              <span style="flex:1"></span>
+            </div>
+
+            <div class="studio-outlet">
+
+              <!-- StudioView : assistant (gauche) + aperçu live (droite) -->
+              <div class="studio-shell">
+
+                <!-- ── Gauche : l'assistant 3 étapes, étape 3 (Direction) active ── -->
+                <aside class="studio-side scroll">
+
+                  <!-- Indicateur d'étapes : 1 & 2 faites, 3 active -->
+                  <div class="studio-steps">
+                    <button class="studio-step-pip is-done">
+                      <span class="studio-step-n"><span class="ic" data-ic="check" data-size="11"></span></span>
+                      Cadre
+                    </button>
+                    <button class="studio-step-pip is-done">
+                      <span class="studio-step-n"><span class="ic" data-ic="check" data-size="11"></span></span>
+                      Découverte
+                    </button>
+                    <button class="studio-step-pip is-active">
+                      <span class="studio-step-n">3</span>
+                      Direction
+                    </button>
+                  </div>
+
+                  <!-- Étape 3 — Direction (DirectionPicker) -->
+                  <div class="studio-step">
+                    <div class="studio-dirs">
+                      <div class="studio-dirs-head">
+                        <span class="studio-disco-label">Direction visuelle</span>
+                        <button type="button" class="lgb lgb-sm" title="Demander 5 directions à l'IA pour ce brief">
+                          <span class="ic" data-ic="sparkle" data-size="12"></span> Régénérer avec l'IA
+                        </button>
+                      </div>
+
+                      <div class="studio-dirs-grid">
+                        <!-- Midnight Aurora -->
+                        <button type="button" class="studio-dir-card">
+                          <div class="studio-dir-swatches">
+                            <span class="studio-dir-swatch" style="background:oklch(0.18 0.03 265)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.24 0.04 265)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.96 0.01 250)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.78 0.14 200)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.62 0.19 290)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.72 0.20 330)"></span>
+                          </div>
+                          <div class="studio-dir-name">Midnight Aurora</div>
+                          <div class="studio-dir-fonts">Space Grotesk · Inter</div>
+                        </button>
+
+                        <!-- Terracotta Studio -->
+                        <button type="button" class="studio-dir-card">
+                          <div class="studio-dir-swatches">
+                            <span class="studio-dir-swatch" style="background:oklch(0.97 0.02 80)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.94 0.03 75)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.26 0.03 60)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.64 0.15 45)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.58 0.09 130)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.70 0.13 30)"></span>
+                          </div>
+                          <div class="studio-dir-name">Terracotta Studio</div>
+                          <div class="studio-dir-fonts">Fraunces · Work Sans</div>
+                        </button>
+
+                        <!-- Nordic Mist — sélectionnée -->
+                        <button type="button" class="studio-dir-card is-selected" aria-pressed="true">
+                          <div class="studio-dir-swatches">
+                            <span class="studio-dir-swatch" style="background:oklch(0.98 0.005 250)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.95 0.01 240)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.30 0.02 250)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.55 0.08 250)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.70 0.06 160)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.68 0.10 200)"></span>
+                          </div>
+                          <div class="studio-dir-name">Nordic Mist</div>
+                          <div class="studio-dir-fonts">Outfit · Inter</div>
+                        </button>
+
+                        <!-- Citrus Pop -->
+                        <button type="button" class="studio-dir-card">
+                          <div class="studio-dir-swatches">
+                            <span class="studio-dir-swatch" style="background:oklch(0.99 0.005 110)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.96 0.02 110)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.22 0.02 150)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.80 0.18 130)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.75 0.17 60)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.70 0.18 350)"></span>
+                          </div>
+                          <div class="studio-dir-name">Citrus Pop</div>
+                          <div class="studio-dir-fonts">Poppins · DM Sans</div>
+                        </button>
+
+                        <!-- Mono Ink -->
+                        <button type="button" class="studio-dir-card">
+                          <div class="studio-dir-swatches">
+                            <span class="studio-dir-swatch" style="background:oklch(0.98 0 0)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.94 0 0)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.18 0 0)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.22 0 0)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.55 0 0)"></span>
+                            <span class="studio-dir-swatch" style="background:oklch(0.55 0.20 25)"></span>
+                          </div>
+                          <div class="studio-dir-name">Mono Ink</div>
+                          <div class="studio-dir-fonts">Playfair Display · Source Sans 3</div>
+                        </button>
+                      </div>
+
+                      <div class="studio-dirs-note">
+                        Nordic Mist deviendra la base des tokens CSS du projet généré (palette OKLch + paire de polices).
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Navigation de l'assistant (dernière étape → Générer) -->
+                  <div class="studio-nav">
+                    <button class="lgb">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                      Retour
+                    </button>
+                    <span style="flex:1"></span>
+                    <button class="lgb lgb-primary lgb-lg studio-generate">
+                      <span class="ic" data-ic="sparkle" data-size="14"></span> Générer le projet
+                    </button>
+                  </div>
+
+                  <p class="studio-hint">
+                    Le projet est écrit sur disque (réutilisable dans l'éditeur et Git) puis rendu en live
+                    à droite. Après génération, tu peux demander des ajustements en continu.
+                  </p>
+                </aside>
+
+                <!-- ── Droite : aperçu live d'un projet déjà généré ── -->
+                <div class="studio-right">
+                  <div class="studio-right-tabs">
+                    <div class="studio-viewtoggle" role="tablist">
+                      <button class="studio-vt-btn is-active" role="tab" aria-selected="true">
+                        <span class="ic" data-ic="image" data-size="12"></span> Aperçu
+                      </button>
+                      <button class="studio-vt-btn" role="tab" aria-selected="false">
+                        <span class="ic" data-ic="code" data-size="12"></span> Code
+                      </button>
+                    </div>
+                    <span style="flex:1"></span>
+                    <button class="studio-rtab-collapse" title="Replier le panneau">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    </button>
+                  </div>
+
+                  <div class="studio-right-body">
+                    <div class="studio-preview">
+                      <div class="studio-preview-bar">
+                        <span class="studio-preview-origin"><span class="ic" data-ic="image" data-size="12"></span> Aperçu live</span>
+                        <span style="flex:1"></span>
+                        <button class="lgb lgb-sm" title="Ajuster les couleurs et tokens en live">
+                          <span class="ic" data-ic="palette" data-size="12"></span> Tweaks
+                        </button>
+                        <button class="lgb lgb-sm" title="Sélectionner un élément à modifier">
+                          <span class="ic" data-ic="sparkle" data-size="12"></span> Sélectionner
+                        </button>
+                        <div class="studio-device">
+                          <button class="studio-device-btn is-active" title="Aperçu Bureau">Bureau</button>
+                          <button class="studio-device-btn" title="Aperçu Tablette (768px)">Tablette</button>
+                          <button class="studio-device-btn" title="Aperçu Mobile (390px)">Mobile</button>
+                        </div>
+                        <button class="lgb lgb-sm" title="Recharger l'aperçu">
+                          <span class="ic" data-ic="history" data-size="12"></span> Recharger
+                        </button>
+                      </div>
+
+                      <!-- Le projet généré, rendu (l'iframe preview://). Maquette
+                           statique du document servi — palette Nordic Mist. -->
+                      <div class="studio-preview-stage">
+                        <div class="studio-preview-frame xtr-preview-doc">
+                          <header class="xtr-pv-hero">
+                            <nav class="xtr-pv-nav">
+                              <span class="xtr-pv-logo">Lumen</span>
+                              <span class="xtr-pv-navlinks"><a>Produit</a><a>Tarifs</a><a>Docs</a></span>
+                              <button class="xtr-pv-cta">Essai gratuit</button>
+                            </nav>
+                            <div class="xtr-pv-hero-body">
+                              <h1>Vos données, claires dès la première seconde.</h1>
+                              <p>Tableaux de bord temps réel pour les équipes produit. Branchez vos sources, partagez les insights.</p>
+                              <div class="xtr-pv-hero-actions">
+                                <button class="xtr-pv-cta">Commencer</button>
+                                <button class="xtr-pv-ghost">Voir la démo</button>
+                              </div>
+                            </div>
+                          </header>
+                          <section class="xtr-pv-features">
+                            <div class="xtr-pv-feat"><div class="xtr-pv-feat-ico"></div><b>Temps réel</b><span>Latence &lt; 200 ms sur chaque métrique.</span></div>
+                            <div class="xtr-pv-feat"><div class="xtr-pv-feat-ico"></div><b>Connecteurs</b><span>Postgres, Stripe, Segment, fichiers.</span></div>
+                            <div class="xtr-pv-feat"><div class="xtr-pv-feat-ico"></div><b>Partage</b><span>Liens publics ou espaces privés.</span></div>
+                          </section>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /studio-shell -->
+
+            </div><!-- /studio-outlet -->
+          </div><!-- /studio-root -->
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Maquette du document rendu dans l'iframe d'aperçu (palette Nordic Mist).
+       xtr-* : ce DOM est SERVI par preview:// (page générée), pas du CSS app. -->
+  <style>
+    .xtr-preview-doc{
+      --bg:oklch(0.98 0.005 250); --surface:oklch(0.95 0.01 240); --text:oklch(0.30 0.02 250);
+      --primary:oklch(0.55 0.08 250); --secondary:oklch(0.70 0.06 160); --accent:oklch(0.68 0.10 200);
+      overflow:auto; background:var(--bg); color:var(--text);
+      font-family:"Outfit","Inter",system-ui,sans-serif;
+    }
+    .xtr-pv-hero{padding:0 0 34px;background:linear-gradient(180deg,var(--surface),var(--bg));}
+    .xtr-pv-nav{display:flex;align-items:center;gap:16px;padding:18px 28px;}
+    .xtr-pv-logo{font-weight:800;font-size:18px;letter-spacing:-0.02em;}
+    .xtr-pv-navlinks{display:flex;gap:18px;margin-left:auto;}
+    .xtr-pv-navlinks a{font-size:13px;font-weight:500;opacity:.78;}
+    .xtr-pv-cta{padding:9px 16px;border:0;border-radius:9px;background:var(--primary);color:#fff;font-weight:600;font-size:13px;cursor:pointer;}
+    .xtr-pv-ghost{padding:9px 16px;border:1px solid var(--primary);border-radius:9px;background:transparent;color:var(--primary);font-weight:600;font-size:13px;cursor:pointer;}
+    .xtr-pv-hero-body{max-width:560px;margin:30px auto 0;text-align:center;padding:0 24px;}
+    .xtr-pv-hero-body h1{font-size:34px;line-height:1.12;letter-spacing:-0.02em;margin:0 0 14px;}
+    .xtr-pv-hero-body p{font-size:15px;line-height:1.55;opacity:.8;margin:0 0 22px;}
+    .xtr-pv-hero-actions{display:flex;gap:10px;justify-content:center;}
+    .xtr-pv-features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:26px;}
+    .xtr-pv-feat{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:14px;background:var(--surface);border:1px solid color-mix(in oklch,var(--text) 8%,transparent);}
+    .xtr-pv-feat-ico{width:30px;height:30px;border-radius:9px;background:var(--accent);opacity:.85;margin-bottom:4px;}
+    .xtr-pv-feat b{font-size:14px;}
+    .xtr-pv-feat span{font-size:12.5px;line-height:1.5;opacity:.72;}
+  </style>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

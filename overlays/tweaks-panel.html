@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Tweaks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    /* ── TWEAKS_STYLE — copié 1:1 depuis tweaks-panel.tsx (export TWEAKS_STYLE).
+       Ces classes .twk-* NE sont PAS dans celestial-veil.css : le composant
+       injecte ce <style> lui-même. On le reproduit ici pour que le panneau
+       (verre clair, distinct du reste sombre) rende fidèlement. ───────────── */
+    .twk-panel{position:fixed;right:16px;bottom:16px;z-index:2147483646;width:280px;
+      max-height:calc(100vh - 32px);display:flex;flex-direction:column;
+      transform:scale(var(--dc-inv-zoom,1));transform-origin:bottom right;
+      background:rgba(250,249,247,.78);color:#29261b;
+      -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);
+      border:.5px solid rgba(255,255,255,.6);border-radius:14px;
+      box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 12px 40px rgba(0,0,0,.18);
+      font:11.5px/1.4 ui-sans-serif,system-ui,-apple-system,sans-serif;overflow:hidden}
+    .twk-hd{display:flex;align-items:center;justify-content:space-between;
+      padding:10px 8px 10px 14px;cursor:move;user-select:none}
+    .twk-hd b{font-size:12px;font-weight:600;letter-spacing:.01em}
+    .twk-x{appearance:none;border:0;background:transparent;color:rgba(41,38,27,.55);
+      width:22px;height:22px;border-radius:6px;cursor:default;font-size:13px;line-height:1}
+    .twk-x:hover{background:rgba(0,0,0,.06);color:#29261b}
+    .twk-body{padding:2px 14px 14px;display:flex;flex-direction:column;gap:10px;
+      overflow-y:auto;overflow-x:hidden;min-height:0;
+      scrollbar-width:thin;scrollbar-color:rgba(0,0,0,.15) transparent}
+    .twk-body::-webkit-scrollbar{width:8px}
+    .twk-body::-webkit-scrollbar-track{background:transparent;margin:2px}
+    .twk-body::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:4px;
+      border:2px solid transparent;background-clip:content-box}
+    .twk-body::-webkit-scrollbar-thumb:hover{background:rgba(0,0,0,.25);
+      border:2px solid transparent;background-clip:content-box}
+    .twk-row{display:flex;flex-direction:column;gap:5px}
+    .twk-row-h{flex-direction:row;align-items:center;justify-content:space-between;gap:10px}
+    .twk-lbl{display:flex;justify-content:space-between;align-items:baseline;
+      color:rgba(41,38,27,.72)}
+    .twk-lbl>span:first-child{font-weight:500}
+    .twk-val{color:rgba(41,38,27,.5);font-variant-numeric:tabular-nums}
+    .twk-sect{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      color:rgba(41,38,27,.45);padding:10px 0 0}
+    .twk-sect:first-child{padding-top:0}
+    .twk-slider{appearance:none;-webkit-appearance:none;width:100%;height:4px;margin:6px 0;
+      border-radius:999px;background:rgba(0,0,0,.12);outline:none}
+    .twk-slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+      width:14px;height:14px;border-radius:50%;background:#fff;
+      border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+    .twk-slider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;
+      background:#fff;border:.5px solid rgba(0,0,0,.12);box-shadow:0 1px 3px rgba(0,0,0,.2);cursor:default}
+    .twk-seg{position:relative;display:flex;padding:2px;border-radius:8px;
+      background:rgba(0,0,0,.06);user-select:none}
+    .twk-seg-thumb{position:absolute;top:2px;bottom:2px;border-radius:6px;
+      background:rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(0,0,0,.12);
+      transition:left .15s cubic-bezier(.3,.7,.4,1),width .15s}
+    .twk-seg button{appearance:none;position:relative;z-index:1;flex:1;border:0;
+      background:transparent;color:inherit;font:inherit;font-weight:500;min-height:22px;
+      border-radius:6px;cursor:default;padding:4px 6px;line-height:1.2;
+      overflow-wrap:anywhere}
+    .twk-chips{display:flex;gap:6px}
+    .twk-chip{position:relative;appearance:none;flex:1;min-width:0;height:46px;
+      padding:0;border:0;border-radius:6px;overflow:hidden;cursor:default;
+      box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.06);
+      transition:transform .12s cubic-bezier(.3,.7,.4,1),box-shadow .12s}
+    .twk-chip:hover{transform:translateY(-1px);
+      box-shadow:0 0 0 .5px rgba(0,0,0,.18),0 4px 10px rgba(0,0,0,.12)}
+    .twk-chip[data-on="1"]{box-shadow:0 0 0 1.5px rgba(0,0,0,.85),
+      0 2px 6px rgba(0,0,0,.15)}
+    .twk-chip>span{position:absolute;top:0;bottom:0;right:0;width:34%;
+      display:flex;flex-direction:column;box-shadow:-1px 0 0 rgba(0,0,0,.1)}
+    .twk-chip>span>i{flex:1;box-shadow:0 -1px 0 rgba(0,0,0,.1)}
+    .twk-chip>span>i:first-child{box-shadow:none}
+    .twk-chip svg{position:absolute;top:6px;left:6px;width:13px;height:13px;
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+    /* shell de contexte atténué */
+    .xtr-dim { filter: saturate(0.9) brightness(0.92); }
+  </style>
+</head>
+<body>
+  <!-- ── Shell de contexte ─────────────────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.5">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    </div>
+  </div>
+  <div class="window xtr-dim">
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close"></button><button class="dot min"></button><button class="dot max"></button>
+      </div>
+      <button class="tb-action tb-side-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg></button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+    <div class="main">
+      <nav class="rail">
+        <button class="rail-btn active" aria-label="Chat"><span class="ic" data-ic="chat"></span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span></button>
+          <button class="rail-avatar">SH</button>
+        </div>
+      </nav>
+      <div class="content">
+        <div class="content-body" style="position:relative"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Tweaks panel (Cmd+,) — verre clair, ancré bas-droite ──── -->
+  <div class="twk-panel tweaks-panel" data-noncommentable="">
+    <div class="twk-hd">
+      <b>Tweaks</b>
+      <button class="twk-x" aria-label="Close tweaks">✕</button>
+    </div>
+    <div class="twk-body">
+
+      <!-- Palette -->
+      <div class="twk-sect">Palette</div>
+      <div class="twk-row">
+        <div class="twk-lbl"><span>Accent set</span></div>
+        <div class="twk-chips" role="radiogroup">
+          <button type="button" class="twk-chip" role="radio" aria-checked="true" data-on="1" title="#e08efe · #fd6c9c · #81ecff" style="background:#e08efe">
+            <span><i style="background:#fd6c9c"></i><i style="background:#81ecff"></i></span>
+            <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.2 5.8 10 11 4.2" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="#fff"/></svg>
+          </button>
+          <button type="button" class="twk-chip" role="radio" aria-checked="false" data-on="0" title="#7cffd1 · #81ecff · #a8c5ff" style="background:#7cffd1">
+            <span><i style="background:#81ecff"></i><i style="background:#a8c5ff"></i></span>
+          </button>
+          <button type="button" class="twk-chip" role="radio" aria-checked="false" data-on="0" title="#ffcf6b · #ff8c70 · #fd6c9c" style="background:#ffcf6b">
+            <span><i style="background:#ff8c70"></i><i style="background:#fd6c9c"></i></span>
+          </button>
+          <button type="button" class="twk-chip" role="radio" aria-checked="false" data-on="0" title="#c2f6ff · #a8c5ff · #d8b4fe" style="background:#c2f6ff">
+            <span><i style="background:#a8c5ff"></i><i style="background:#d8b4fe"></i></span>
+          </button>
+          <button type="button" class="twk-chip" role="radio" aria-checked="false" data-on="0" title="#ff5dcd · #ffae34 · #52e3ff" style="background:#ff5dcd">
+            <span><i style="background:#ffae34"></i><i style="background:#52e3ff"></i></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Glass -->
+      <div class="twk-sect">Glass</div>
+      <div class="twk-row">
+        <div class="twk-lbl"><span>Blur radius</span><span class="twk-val">18px</span></div>
+        <input type="range" class="twk-slider" min="2" max="28" step="1" value="18"/>
+      </div>
+      <div class="twk-row">
+        <div class="twk-lbl"><span>Tint opacity</span><span class="twk-val">64%</span></div>
+        <input type="range" class="twk-slider" min="20" max="92" step="1" value="64"/>
+      </div>
+
+      <!-- Background -->
+      <div class="twk-sect">Background</div>
+      <div class="twk-row">
+        <div class="twk-lbl"><span>Mode</span></div>
+        <div role="radiogroup" class="twk-seg">
+          <div class="twk-seg-thumb" style="left:calc(2px + 0 * (100% - 4px) / 3); width:calc((100% - 4px) / 3)"></div>
+          <button type="button" role="radio" aria-checked="true">Aurora</button>
+          <button type="button" role="radio" aria-checked="false">Static</button>
+          <button type="button" role="radio" aria-checked="false">Off</button>
+        </div>
+      </div>
+      <div class="twk-row">
+        <div class="twk-lbl"><span>Intensity</span><span class="twk-val">55%</span></div>
+        <input type="range" class="twk-slider" min="0" max="100" step="5" value="55"/>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

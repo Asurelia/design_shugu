@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail -->
+      <nav class="rail">
+        <button class="rail-btn active" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Side panel : liste des conversations (ChatSidebar) -->
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head">
+            <div class="side-title">Conversations</div>
+            <button class="side-new"><span class="ic" data-ic="plus" data-size="11"></span> New</button>
+          </div>
+          <div class="side-list scroll">
+            <div class="side-section-label">Today</div>
+            <div class="side-item active">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Refonte du panneau Agents</span>
+              <span class="meta">14:02</span>
+            </div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Bug worktree partagé</span>
+              <span class="meta">11:47</span>
+            </div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Tokens Celestial Veil</span>
+              <span class="meta">09:30</span>
+            </div>
+            <div class="side-section-label">Yesterday</div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Intégration MiniMax M3</span>
+              <span class="meta">hier</span>
+            </div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Indexeur vectoriel</span>
+              <span class="meta">hier</span>
+            </div>
+            <div class="side-section-label">Older</div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Mode Plan lecture seule</span>
+              <span class="meta">2 j</span>
+            </div>
+            <div class="side-item">
+              <span class="ic" data-ic="chat" data-size="13"></span>
+              <span class="label">Capture écran mascotte</span>
+              <span class="meta">4 j</span>
+            </div>
+          </div>
+        </aside>
+        <div class="side-resize" title="Drag to resize"></div>
+      </div>
+
+      <!-- Content : la vue chat n'a PAS de content-head (header propre = .cx-head) -->
+      <div class="content">
+        <div class="content-body" style="position:relative">
+
+          <!-- Scène chat (agent-style « cx ») -->
+          <div class="cx">
+
+            <!-- Header de conversation -->
+            <div class="cx-head">
+              <span class="dot"></span>
+              <span class="title">shugu-forge</span>
+              <span style="opacity:.4">·</span>
+              <span>6 messages</span>
+            </div>
+
+            <!-- Fil de messages -->
+            <div class="cx-feed scroll">
+              <div class="cx-feed-inner">
+
+                <!-- Message utilisateur -->
+                <div class="cx-msg user">
+                  <div class="cx-meta">
+                    <span class="mark user">›</span>
+                    <span class="who">Toi</span>
+                    <span class="sep">·</span>
+                    <span class="ts">14:01</span>
+                  </div>
+                  <div class="cx-body">
+                    Le panneau <code class="cx-code-inline">AgentsPanel</code> affiche trop de détails par event.
+                    Peux-tu le réduire au prompt + l'activité + la réponse finale ?
+                  </div>
+                </div>
+
+                <!-- Message IA (Shugu) avec activité d'agent, markdown, code, carte d'action -->
+                <div class="cx-msg ai">
+                  <div class="cx-meta">
+                    <span class="mark ai"><span class="ic" data-ic="sparkle" data-size="11"></span></span>
+                    <span class="who">Shugu</span>
+                    <span class="sep">·</span>
+                    <span class="ts">14:02</span>
+                    <span class="sep">·</span>
+                    <span class="pill">shugu-opus-4-8</span>
+                    <span class="via-agent" title="Voir la trace de l'orchestrateur">via orchestrator</span>
+                  </div>
+
+                  <!-- Plan vivant (todo_write) -->
+                  <details class="cx-agent-plan" open>
+                    <summary><span class="hl">Plan</span><span class="ct">2/3</span></summary>
+                    <ul>
+                      <li class="pstep completed"><span class="box">☑</span><span class="txt">Lire AgentsPanel.tsx</span></li>
+                      <li class="pstep completed"><span class="box">☑</span><span class="txt">Masquer le détail per-event</span></li>
+                      <li class="pstep in_progress"><span class="box">◐</span><span class="txt">Vérifier le rendu sur Windows</span></li>
+                    </ul>
+                  </details>
+
+                  <!-- Timeline d'activité -->
+                  <details class="cx-agent-activity">
+                    <summary>
+                      <span class="dot"></span>
+                      <span class="hl">Terminé</span>
+                      <span class="el">38s</span>
+                      <span class="ct">3 actions</span>
+                    </summary>
+                    <ul>
+                      <li class="act done"><span class="ic">🔍</span><span class="lb">a lu</span><span class="dt">AgentsPanel.tsx</span><span class="st">✓</span></li>
+                      <li class="act done"><span class="ic">✏️</span><span class="lb">a écrit</span><span class="dt">AgentsPanel.tsx</span><span class="st">✓</span></li>
+                      <li class="act done"><span class="ic">▶</span><span class="lb">a exécuté</span><span class="dt">pnpm typecheck</span><span class="st">✓</span></li>
+                    </ul>
+                    <div class="foot">✓ Terminé · 38s</div>
+                  </details>
+
+                  <div class="cx-body">
+                    <p>C'est fait. Le panneau ne montre désormais que trois choses : le <strong>prompt</strong>,
+                    une <strong>activité résumée</strong> (lecture / écriture / exécution), et la
+                    <strong>réponse finale</strong>. Le flux per-event et le streaming live ont été retirés.</p>
+
+                    <!-- Bloc de code -->
+                    <div class="cx-code-block">
+                      <div class="cx-code-block-head">
+                        <span class="lang"><span class="dot"></span> tsx</span>
+                        <span style="display:flex;gap:6px">
+                          <button class="cx-tool" title="Copier"><span class="ic" data-ic="copy" data-size="12"></span></button>
+                          <button class="cx-tool" title="Appliquer" style="color:var(--secondary)"><span class="ic" data-ic="check" data-size="12"></span></button>
+                          <button class="cx-tool" title="Ouvrir dans l'éditeur" style="color:var(--primary)"><span class="ic" data-ic="code" data-size="12"></span></button>
+                        </span>
+                      </div>
+                      <pre><code>// AgentsPanel.tsx — vue résumée
+return (
+  &lt;div className="agent-card"&gt;
+    &lt;AgentPrompt prompt={agent.prompt} /&gt;
+    &lt;AgentActivity items={summary} /&gt;
+    &lt;AgentFinal answer={agent.final} /&gt;
+  &lt;/div&gt;
+);</code></pre>
+                    </div>
+
+                    <!-- Carte « fichiers modifiés » -->
+                    <div class="cx-action">
+                      <div class="cx-action-head">
+                        <div class="cx-action-ico"><span class="ic" data-ic="diff" data-size="15"></span></div>
+                        <div style="min-width:0;flex:1">
+                          <div class="cx-action-title">1 fichier modifié</div>
+                          <div class="cx-action-sub">
+                            <span class="plus">+24</span>
+                            <span class="minus">−61</span>
+                            <span style="opacity:.6">· 1 fichier</span>
+                          </div>
+                        </div>
+                        <div class="cx-action-actions">
+                          <button class="cx-action-btn">Masquer</button>
+                        </div>
+                      </div>
+                      <div class="cx-action-files">
+                        <div class="cx-action-file" title="Ouvrir dans l'éditeur">
+                          <span class="dot M"></span>
+                          <span class="name">src/features/agents/AgentsPanel.tsx</span>
+                          <span class="stats"><span class="add">+24</span><span class="rem">−61</span></span>
+                          <span class="open-hint">Ouvrir ›</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="cx-react">
+                      <button title="Copier"><span class="ic" data-ic="copy" data-size="12"></span></button>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Composer + chips de contexte -->
+            <div class="cx-composer-wrap">
+              <div class="cx-composer">
+                <textarea class="cx-composer-input" placeholder="Demander des modifications de suivi…" rows="1"></textarea>
+                <div class="cx-composer-bar">
+                  <button class="cx-tool" title="Joindre une image"><span class="ic" data-ic="attach" data-size="15"></span></button>
+                  <button class="cx-tool" title="Capture d'écran"><span class="ic" data-ic="camera" data-size="15"></span></button>
+                  <button class="cx-tool" title="Mode image"><span class="ic" data-ic="image" data-size="15"></span></button>
+                  <button class="cx-tool" title="Voix"><span class="ic" data-ic="mic" data-size="15"></span></button>
+                  <div class="cx-spacer"></div>
+                  <button class="cx-chip composer-model" title="Modèle actif">shugu-opus-4-8 <span class="ic" data-ic="down" data-size="11"></span></button>
+                  <button class="cx-send" title="Envoyer (↵)"><span class="ic" data-ic="send" data-size="14"></span></button>
+                </div>
+              </div>
+              <div class="cx-ctx-row">
+                <span class="cx-chip ctx-editor" title="Contexte envoyé au modèle">
+                  <span aria-hidden>📄</span>
+                  <span class="name">AgentsPanel.tsx</span>
+                  <span class="sel">⊿ sélection (12 l.)</span>
+                  <button type="button" class="ctx-x" title="Ne pas envoyer ce contexte" style="background:none;border:none;cursor:pointer;color:inherit;opacity:.6;padding:0;margin-left:2px;line-height:1;font:inherit">×</button>
+                </span>
+                <button class="cx-chip" title="Mode">Agent <span class="ic" data-ic="down" data-size="11"></span></button>
+                <button class="cx-chip" title="Espace de travail"><span class="ic" data-ic="folder" data-size="11"></span> shugu-forge</button>
+                <button class="cx-chip branch" title="Branche git courante"><span class="dot"></span> claude/youthful-keller-593caf</button>
+                <div class="cx-chip-spacer"></div>
+                <button class="cx-chip" title="Exécution locale (local-first)"><span class="ic" data-ic="shield" data-size="11"></span> local</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Édition AI inline (⌘K)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    .xtr-dim { filter:saturate(.82) brightness(.74); }
+    /* éditeur simulé qui montre le diff inline (rendu par aiEditCompartment) */
+    .xtr-cm-bg { position:absolute; inset:0; display:flex; }
+    .xtr-cm-bg .gut { flex:0 0 auto; padding:16px 10px 0 14px; text-align:right; font-family:var(--font-mono); font-size:12px; line-height:1.6; color:var(--on-surface-muted); border-right:1px solid rgba(255,255,255,0.04); user-select:none; }
+    .xtr-cm-bg .gut span { display:block; height:21px; }
+    .xtr-cm-bg .gut .g-del { color:#ff6a8a; }
+    .xtr-cm-bg .gut .g-add { color:#8aefc7; }
+    .xtr-cm-bg .code { flex:1; padding:16px 0 0; font-family:var(--font-mono); font-size:13px; line-height:1.6; white-space:pre; }
+    .xtr-cm-bg .code .ln { display:block; height:21px; padding-left:12px; }
+    .xtr-cm-bg .code .ln.sel { background:rgba(224,142,254,0.10); }
+    .xtr-cm-bg .code .ln.del { background:rgba(255,106,138,0.10); }
+    .xtr-cm-bg .code .ln.add { background:rgba(138,239,199,0.10); }
+    .xtr-cm-bg .code .ln.del::before { content:'−'; color:#ff6a8a; margin-left:-10px; margin-right:4px; }
+    .xtr-cm-bg .code .ln.add::before { content:'+'; color:#8aefc7; margin-left:-10px; margin-right:4px; }
+    .tk-kw{color:#d180ef}.tk-str{color:#8aefc7}.tk-com{color:#6e6a89;font-style:italic}.tk-fn{color:#81ecff}.tk-type{color:#fd6c9c}.tk-op{color:#a5a0bf}.tk-prop{color:#c9b9ff}.tk-num{color:#ffcf6b}
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  </div>
+
+  <!-- ── Shell éditeur (légèrement atténué : l'éditeur reste lisible
+          car le diff y est affiché ; seul le focus passe au widget) ── -->
+  <div class="window xtr-dim">
+    <div class="titlebar">
+      <div class="traffic"><button class="dot close"></button><button class="dot min"></button><button class="dot max"></button></div>
+      <button class="tb-action tb-side-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg></button>
+      <div class="brand"><div class="brand-mark"></div><div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div></div>
+      <div class="menubar">
+        <div class="menubar-entry"><button class="menubar-btn">File</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Edit</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Selection</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">View</button></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search"><span class="ic" data-ic="search" data-size="13"></span><span>Search files, commands, generations…</span><span class="kbd">⌘K</span></div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+    <div class="main">
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span></button>
+        <button class="rail-btn active" aria-label="Editor"><span class="ic" data-ic="code"></span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span></button>
+          <button class="rail-avatar">SH</button>
+        </div>
+      </nav>
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head"><div class="side-title">Explorer · shugu-forge</div><button class="side-new"><span class="ic" data-ic="plus" data-size="11"></span></button></div>
+          <div class="side-list scroll">
+            <div class="side-item" style="padding-left:10px"><span class="file-chevron">▾</span><span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span><span class="label">src</span></div>
+            <div class="side-item active" style="padding-left:24px"><span class="file-chevron-spacer"></span><span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span><span class="label">views-code.tsx</span><span class="meta" style="color:var(--warn)">M</span></div>
+            <div class="side-item" style="padding-left:10px"><span class="file-chevron-spacer"></span><span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span><span class="label">package.json</span></div>
+          </div>
+        </aside>
+        <div class="side-resize"></div>
+      </div>
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Editor</div>
+          <div class="content-sub">src/features/code/views-code.tsx</div>
+          <div style="flex:1"></div>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="git" data-size="11"></span> Commit</button>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="11"></span> Ask Shugu</button>
+        </div>
+        <div class="content-body">
+          <div class="ide-shell">
+            <div class="ide-tabs">
+              <button class="ide-tab active modified"><span class="ico">🔷</span><span>views-code.tsx</span><span class="dot"></span></button>
+            </div>
+            <div class="ide-body">
+              <div class="breadcrumbs"><span class="breadcrumbs__seg"><span class="breadcrumbs__text">src</span></span><span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">features</span></span><span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">code</span></span><span class="breadcrumbs__seg breadcrumbs__seg--sym"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">closeTab</span></span></div>
+              <div class="ide-main">
+                <div class="ide-editor">
+                  <div class="xtr-cm-bg">
+                    <div class="gut">
+                      <span>105</span><span>106</span><span class="g-del">107</span><span class="g-add">107</span><span class="g-add">108</span><span>109</span><span>110</span><span>111</span><span>112</span>
+                    </div>
+                    <div class="code">
+<span class="ln"><span class="tk-kw">const</span> <span class="tk-fn">closeTab</span> <span class="tk-op">=</span> (<span class="tk-prop">path</span><span class="tk-op">:</span> <span class="tk-type">string</span>, <span class="tk-prop">e</span><span class="tk-op">:</span> <span class="tk-type">MouseEvent</span>) <span class="tk-op">=&gt;</span> {</span>
+<span class="ln">  e.<span class="tk-fn">stopPropagation</span>();</span>
+<span class="ln del">  <span class="tk-kw">const</span> nextOpen <span class="tk-op">=</span> openFiles.<span class="tk-fn">filter</span>(f <span class="tk-op">=&gt;</span> f <span class="tk-op">!==</span> path);</span>
+<span class="ln add">  <span class="tk-kw">const</span> nextOpen <span class="tk-op">=</span> openFiles.<span class="tk-fn">filter</span>((f) <span class="tk-op">=&gt;</span> f <span class="tk-op">!==</span> path);</span>
+<span class="ln add">  <span class="tk-kw">if</span> (nextOpen.length <span class="tk-op">===</span> <span class="tk-num">0</span>) setActiveFile(<span class="tk-kw">null</span>);</span>
+<span class="ln">  <span class="tk-fn">setOpenFiles</span>(nextOpen);</span>
+<span class="ln sel">  <span class="tk-kw">if</span> (activeFile <span class="tk-op">===</span> path) setActiveFile(nextOpen.<span class="tk-fn">at</span>(<span class="tk-op">-</span><span class="tk-num">1</span>) <span class="tk-op">??</span> <span class="tk-kw">null</span>);</span>
+<span class="ln">};</span>
+                    </div>
+                  </div>
+
+                  <!-- Widget d'édition AI inline (état PREVIEW = diff affiché) -->
+                  <div class="ai-edit-widget" style="left:340px;top:226px;position:absolute">
+                    <div class="ai-edit-row">
+                      <span class="ai-edit-spark">✦</span>
+                      <span class="ai-edit-label">Revois le diff, puis :</span>
+                    </div>
+                    <div class="ai-edit-actions">
+                      <button class="ai-edit-btn primary">Accepter ⏎</button>
+                      <button class="ai-edit-btn">Rejeter ⎋</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="outline-panel scroll">
+                  <div class="outline-panel__head">Outline</div>
+                  <div class="outline-panel__list">
+                    <button class="outline-panel__item"><span class="outline-panel__kind" style="color:var(--tertiary)">fn</span><span class="outline-panel__name">CodeView</span></button>
+                    <button class="outline-panel__item" style="padding-left:22px"><span class="outline-panel__kind" style="color:var(--tertiary)">fn</span><span class="outline-panel__name">closeTab</span></button>
+                    <button class="outline-panel__item" style="padding-left:22px"><span class="outline-panel__kind" style="color:var(--tertiary)">fn</span><span class="outline-panel__name">onChange</span></button>
+                    <button class="outline-panel__item"><span class="outline-panel__kind" style="color:var(--tertiary)">fn</span><span class="outline-panel__name">FilesView</span></button>
+                  </div>
+                </div>
+
+              </div>
+              <div class="statusbar">
+                <span class="item branch">claude/youthful-keller-593caf</span>
+                <span class="item git">+2 −1</span>
+                <span class="item">UTF-8</span><span class="item">typescript</span>
+                <span class="item lsp-status" style="color:var(--success)">● typescript : prêt</span>
+                <span class="spacer"></span>
+                <span class="item">● unsaved</span><span class="item">Ln 111, Col 24</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

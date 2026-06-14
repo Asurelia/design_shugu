@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Rechercher dans les fichiers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    .xtr-dim { filter:saturate(.75) brightness(.66); pointer-events:none; }
+    .xtr-scrim { position:fixed; inset:0; background:rgba(6,6,14,0.4); backdrop-filter:blur(3px); z-index:3500; }
+    .xtr-cm-bg { position:absolute; inset:0; display:flex; }
+    .xtr-cm-bg .gut { flex:0 0 auto; padding:16px 10px 0 14px; text-align:right; font-family:var(--font-mono); font-size:12px; line-height:1.6; color:var(--on-surface-muted); border-right:1px solid rgba(255,255,255,0.04); }
+    .xtr-cm-bg .gut span { display:block; }
+    .xtr-cm-bg .code { flex:1; padding:16px 0 0 12px; font-family:var(--font-mono); font-size:13px; line-height:1.6; white-space:pre; }
+    .tk-kw{color:#d180ef}.tk-str{color:#8aefc7}.tk-com{color:#6e6a89;font-style:italic}.tk-fn{color:#81ecff}.tk-type{color:#fd6c9c}.tk-op{color:#a5a0bf}
+    .xtr-hit { background:rgba(255,207,107,0.22); color:var(--warn); border-radius:2px; padding:0 1px; }
+  </style>
+</head>
+<body>
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+  </div>
+
+  <!-- ── Shell éditeur (atténué) ─────────────────────────────────── -->
+  <div class="window xtr-dim">
+    <div class="titlebar">
+      <div class="traffic"><button class="dot close"></button><button class="dot min"></button><button class="dot max"></button></div>
+      <button class="tb-action tb-side-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg></button>
+      <div class="brand"><div class="brand-mark"></div><div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div></div>
+      <div class="menubar">
+        <div class="menubar-entry"><button class="menubar-btn">File</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Edit</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">View</button></div>
+        <div class="menubar-entry"><button class="menubar-btn">Go</button></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search"><span class="ic" data-ic="search" data-size="13"></span><span>Search files, commands, generations…</span><span class="kbd">⌘K</span></div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+    <div class="main">
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span></button>
+        <button class="rail-btn active" aria-label="Editor"><span class="ic" data-ic="code"></span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span></button>
+          <button class="rail-avatar">SH</button>
+        </div>
+      </nav>
+      <div class="side-wrap" style="width:248px">
+        <aside class="side">
+          <div class="side-head"><div class="side-title">Explorer · shugu-forge</div><button class="side-new"><span class="ic" data-ic="plus" data-size="11"></span></button></div>
+          <div class="side-list scroll">
+            <div class="side-item" style="padding-left:10px"><span class="file-chevron">▾</span><span class="ico"><span class="ic" data-ic="folder" data-size="15"></span></span><span class="label">src</span></div>
+            <div class="side-item active" style="padding-left:24px"><span class="file-chevron-spacer"></span><span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span><span class="label">CodeMirrorEditor.tsx</span><span class="meta" style="color:var(--warn)">M</span></div>
+            <div class="side-item" style="padding-left:24px"><span class="file-chevron-spacer"></span><span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span><span class="label">FindPanel.tsx</span></div>
+            <div class="side-item" style="padding-left:10px"><span class="file-chevron-spacer"></span><span class="ico"><span class="ic" data-ic="file" data-size="15"></span></span><span class="label">package.json</span></div>
+          </div>
+        </aside>
+        <div class="side-resize"></div>
+      </div>
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Editor</div>
+          <div class="content-sub">src/features/code/CodeMirrorEditor.tsx</div>
+          <div style="flex:1"></div>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="git" data-size="11"></span> Commit</button>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="11"></span> Ask Shugu</button>
+        </div>
+        <div class="content-body">
+          <div class="ide-shell">
+            <div class="ide-tabs">
+              <button class="ide-tab active modified"><span class="ico">🔷</span><span>CodeMirrorEditor.tsx</span><span class="dot"></span></button>
+              <button class="ide-tab"><span class="ico">🔷</span><span>FindPanel.tsx</span></button>
+            </div>
+            <div class="ide-body">
+              <div class="breadcrumbs"><span class="breadcrumbs__seg"><span class="breadcrumbs__text">src</span></span><span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">features</span></span><span class="breadcrumbs__seg"><span class="breadcrumbs__sep">›</span><span class="breadcrumbs__text">code</span></span></div>
+              <div class="ide-main">
+                <div class="ide-editor">
+                  <div class="xtr-cm-bg">
+                    <div class="gut"><span>118</span><span>119</span><span>120</span><span>121</span><span>122</span><span>123</span><span>124</span><span>125</span></div>
+                    <div class="code"><span class="tk-kw">const</span> view <span class="tk-op">=</span> <span class="tk-kw">await</span> <span class="tk-fn">waitForViewOf</span>(<span class="tk-str">editorViewRef</span>, m.path);
+<span class="tk-kw">if</span> (<span class="tk-op">!</span>view) <span class="tk-kw">return</span>;
+<span class="tk-kw">const</span> lineInfo <span class="tk-op">=</span> view.state.doc.<span class="tk-fn">line</span>(Math.<span class="tk-fn">max</span>(1, m.line));</div>
+                  </div>
+                </div>
+              </div>
+              <div class="statusbar">
+                <span class="item branch">claude/youthful-keller-593caf</span>
+                <span class="item">UTF-8</span><span class="item">typescript</span><span class="spacer"></span><span class="item">Ln 123, Col 9</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="xtr-scrim"></div>
+
+  <!-- ── Find-in-files (FindPanel, ripgrep) ─────────────────────── -->
+  <div class="find-panel" role="dialog" aria-label="Find in workspace" style="z-index:4000">
+    <div class="find-panel__head">
+      <div class="find-panel__input-row">
+        <span class="ic" data-ic="search" data-size="14"></span>
+        <input class="find-panel__input" type="text" value="editorViewRef" placeholder="Search in workspace…" autofocus/>
+        <button class="find-panel__toggle" title="Match case">Aa</button>
+        <button class="find-panel__toggle on" title="Use regular expression">.*</button>
+        <button class="find-panel__close" title="Close (Esc)">×</button>
+      </div>
+      <div class="find-panel__status"><span>9 matches in 3 files</span></div>
+    </div>
+
+    <div class="find-panel__results scroll">
+
+      <div class="find-panel__group">
+        <div class="find-panel__group-head">
+          <span class="find-panel__group-path">src/features/code/FindPanel.tsx</span>
+          <span class="find-panel__group-count">4</span>
+        </div>
+        <div class="find-panel__group-matches">
+          <button class="find-panel__match"><span class="find-panel__match-line">66</span><span class="find-panel__match-preview">    <span class="xtr-hit">editorViewRef</span>,</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">123</span><span class="find-panel__match-preview">    const view = await waitForViewOf(<span class="xtr-hit">editorViewRef</span>, m.path);</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">119</span><span class="find-panel__match-preview">    await openFile(m.path);</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">130</span><span class="find-panel__match-preview">    view.focus();</span></button>
+        </div>
+      </div>
+
+      <div class="find-panel__group">
+        <div class="find-panel__group-head">
+          <span class="find-panel__group-path">src/features/code/ai-edit/InlineEditWidget.tsx</span>
+          <span class="find-panel__group-count">3</span>
+        </div>
+        <div class="find-panel__group-matches">
+          <button class="find-panel__match"><span class="find-panel__match-line">33</span><span class="find-panel__match-preview">  const { <span class="xtr-hit">editorViewRef</span>, setFileContents, activeFile } = useShell();</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">64</span><span class="find-panel__match-preview">      const v = <span class="xtr-hit">editorViewRef</span>?.current?.getView() ?? null;</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">103</span><span class="find-panel__match-preview">  const view = <span class="xtr-hit">editorViewRef</span>?.current?.getView() ?? null;</span></button>
+        </div>
+      </div>
+
+      <div class="find-panel__group">
+        <div class="find-panel__group-head">
+          <span class="find-panel__group-path">src/routes/shell-context.tsx</span>
+          <span class="find-panel__group-count">2</span>
+        </div>
+        <div class="find-panel__group-matches">
+          <button class="find-panel__match"><span class="find-panel__match-line">41</span><span class="find-panel__match-preview">  <span class="xtr-hit">editorViewRef</span>: RefObject&lt;CodeMirrorEditorHandle&gt;;</span></button>
+          <button class="find-panel__match"><span class="find-panel__match-line">88</span><span class="find-panel__match-preview">    <span class="xtr-hit">editorViewRef</span>,</span></button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

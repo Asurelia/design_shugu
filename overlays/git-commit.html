@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Commit (CommitDialog)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+  <style>
+    /* ── xtr-* : ces modales git sont rendues en `createPortal` avec des styles
+       INLINE dans la source (CommitDialog.tsx, etc.), pas de classes. On traduit
+       fidèlement le shell récurrent (scrim + panneau dégradé) en `xtr-*`. */
+
+    /* Scrim plein écran (background rgba(0,0,0,.55) + blur(4px), z-index 9500) */
+    .xtr-scrim {
+      position: fixed; inset: 0; z-index: 9500;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(4px);
+    }
+    /* Panneau modal : dégradé sombre + bord + radius + ombre (valeurs source) */
+    .xtr-modal {
+      display: flex; flex-direction: column;
+      background: linear-gradient(180deg, rgba(20,16,38,0.96), rgba(12,10,24,0.98));
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+      overflow: hidden;
+    }
+    .xtr-modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .xtr-modal-title { flex: 1; font-weight: 600; }
+    .xtr-modal-body { flex: 1; overflow: auto; padding: 12px; }
+    .xtr-modal-foot {
+      padding: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    /* Ligne fichier + diff repliable (FileDiffRow) */
+    .xtr-filediff {
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      background: rgba(255,255,255,0.02);
+    }
+    .xtr-filediff-head {
+      display: flex; align-items: center; gap: 8px;
+      width: 100%; padding: 6px 10px;
+      background: transparent; border: 0;
+      color: var(--on-surface);
+      font-size: 12px; cursor: pointer; text-align: left;
+    }
+    .xtr-filediff-head .caret { width: 10px; }
+    .xtr-filediff-head .path { flex: 1; font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .xtr-filediff-pre {
+      margin: 0; padding: 8px 12px;
+      background: rgba(0,0,0,0.18);
+      border-top: 1px solid rgba(255,255,255,0.04);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--on-surface-variant);
+      max-height: 200px; overflow: auto; white-space: pre;
+    }
+    .xtr-filediff-pre .add { color: var(--success); }
+    .xtr-filediff-pre .rem { color: var(--danger); }
+    .xtr-filediff-pre .hunk { color: var(--primary); }
+
+    .xtr-modal-msg {
+      width: 100%; resize: vertical; min-height: 60px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--on-surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+    .xtr-modal-amend {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--on-surface-variant); cursor: pointer;
+    }
+    /* shell atténué derrière l'overlay */
+    .xtr-dim { filter: blur(1.5px) brightness(.7); pointer-events: none; user-select: none; }
+  </style>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora ──────────────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Shell git ATTÉNUÉ derrière la modale ──────────────────── -->
+  <div class="window xtr-dim" aria-hidden="true">
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close"></button><button class="dot min"></button><button class="dot max"></button>
+      </div>
+      <button class="tb-action tb-side-toggle"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg></button>
+      <div class="brand"><div class="brand-mark"></div><div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div></div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search"><span class="ic" data-ic="search" data-size="13"></span><span>Search files, commands, generations…</span><span class="kbd">⌘K</span></div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+    <div class="main">
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span></button>
+        <button class="rail-btn active" aria-label="Source Control"><span class="ic" data-ic="git"></span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span></button>
+          <button class="rail-avatar">SH</button>
+        </div>
+      </nav>
+      <div class="side-wrap" style="width:288px">
+        <aside class="side">
+          <div class="side-head"><div class="side-title">Source Control</div></div>
+          <div class="side-list scroll" style="padding:0">
+            <div style="padding:8px 12px">
+              <button class="lgb lgb-sm" style="width:100%;display:flex;align-items:center;gap:8px;justify-content:flex-start">
+                <span class="ic" data-ic="branch" data-size="12"></span>
+                <span style="flex:1;text-align:left">claude/youthful-keller-593caf</span>
+                <span class="ic" data-ic="down" data-size="10"></span>
+              </button>
+            </div>
+          </div>
+        </aside>
+        <div class="side-resize"></div>
+      </div>
+      <div class="content">
+        <div class="content-head"><div class="content-title">Source Control</div><div class="content-sub">src/features/git/SideGit.tsx</div></div>
+        <div class="content-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── MODALE : CommitDialog ─────────────────────────────────── -->
+  <div class="xtr-scrim">
+    <div class="xtr-modal" style="width:min(720px, 90vw); max-height:85vh">
+
+      <!-- Header -->
+      <div class="xtr-modal-head">
+        <span class="ic" data-ic="commit" data-size="14"></span>
+        <div class="xtr-modal-title">Commit 2 files</div>
+        <button class="lgb lgb-sm" title="Close" style="padding:4px 8px"><span class="ic" data-ic="x" data-size="11"></span></button>
+      </div>
+
+      <!-- Body : liste des fichiers staged + diff repliable -->
+      <div class="xtr-modal-body scroll">
+
+        <div class="xtr-filediff">
+          <button class="xtr-filediff-head">
+            <span class="caret">▾</span>
+            <span class="ic" data-ic="file" data-size="11"></span>
+            <span class="path">src/features/git/SideGit.tsx</span>
+          </button>
+          <pre class="xtr-filediff-pre"><span class="hunk">@@ -45,3 +45,5 @@</span>
+<span class="rem">-  const c = s.worktreeStatus.toUpperCase();</span>
+<span class="add">+  // L'index prime en vue staged ; le worktree sinon.</span>
+<span class="add">+  const c = (s.indexStatus !== " " ? s.indexStatus : s.worktreeStatus).toUpperCase();</span>
+   if (c === "M") return { ch: "M", color: "var(--warn)" };</pre>
+        </div>
+
+        <div class="xtr-filediff">
+          <button class="xtr-filediff-head">
+            <span class="caret">▸</span>
+            <span class="ic" data-ic="file" data-size="11"></span>
+            <span class="path">src/features/cockpit/UnifiedDiff.tsx</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Footer : message + amend + actions -->
+      <div class="xtr-modal-foot">
+        <textarea class="xtr-modal-msg" rows="4" placeholder="Commit message (first line = summary)">✨ feat(git): panneau Source Control fidèle VSCode
+
+Glyphes de statut M/A/D/U colorés via les tokens du thème,
+priorité index/worktree corrigée pour la vue staged.</textarea>
+        <div style="display:flex;align-items:center;gap:12px">
+          <label class="xtr-modal-amend">
+            <input type="checkbox"/> Amend last commit
+          </label>
+          <div style="flex:1"></div>
+          <button class="lgb lgb-sm">Cancel</button>
+          <button class="lgb lgb-sm lgb-primary">Commit</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

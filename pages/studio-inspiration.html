@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Studio · Inspiration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail : Studio actif -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn active" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- Content : content-head Studio + StudioShell (sous-onglets) -->
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Studio</div>
+          <div class="content-sub">inspiration · génération · aperçu live</div>
+          <div style="flex:1"></div>
+        </div>
+
+        <div class="content-body">
+
+          <!-- StudioShell : sous-onglets + outlet -->
+          <div class="studio-root">
+            <div class="studio-subnav" role="tablist">
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="sparkle" data-size="13"></span> Créer</button>
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="folder" data-size="13"></span> Projets</button>
+              <button class="studio-subtab" role="tab" aria-selected="false"><span class="ic" data-ic="image" data-size="13"></span> Marque</button>
+              <button class="studio-subtab is-active" role="tab" aria-selected="true"><span class="ic" data-ic="palette" data-size="13"></span> Inspiration</button>
+              <span style="flex:1"></span>
+              <button class="studio-active-base" title="Voir la base de design active">
+                <span class="ic" data-ic="check" data-size="12"></span>
+                <span>Nordic Mist</span>
+              </button>
+            </div>
+
+            <div class="studio-outlet">
+
+              <!-- DesignView : catalogue master-detail (systèmes uniquement) -->
+              <div class="design-shell">
+
+                <!-- ── Gauche : navigateur de systèmes ── -->
+                <aside class="design-browser">
+                  <div class="design-browser-head">
+                    <span class="ic" data-ic="palette" data-size="14"></span>
+                    <span>Inspiration systems</span>
+                    <span class="design-tab-count">12</span>
+                  </div>
+
+                  <div class="design-search">
+                    <span class="ic design-search-ico" data-ic="search" data-size="14"></span>
+                    <input class="design-search-input" placeholder="Filtrer les systèmes…" aria-label="Filtrer les systèmes"/>
+                  </div>
+
+                  <!-- Carte base active persistée -->
+                  <div class="design-active-card">
+                    <div class="design-active-card-main">
+                      <span class="ic" data-ic="check" data-size="13"></span>
+                      <div>
+                        <strong>Nordic Mist</strong>
+                        <span>Base persistée pour Studio</span>
+                      </div>
+                    </div>
+                    <button class="design-active-clear">Retirer</button>
+                  </div>
+
+                  <div class="design-list scroll">
+
+                    <button class="design-item">
+                      <span class="design-item-name">Midnight Aurora</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <!-- Système sélectionné (.on) + base active -->
+                    <button class="design-item on">
+                      <span class="design-item-name">Nordic Mist</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge design-badge-active">base</span>
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Terracotta Studio</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Citrus Pop</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Mono Ink</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Soft Brutalist</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Editorial Serif</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Neon Arcade</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">aperçu</span>
+                        <span class="design-badge">tokens</span>
+                      </span>
+                    </button>
+
+                    <button class="design-item">
+                      <span class="design-item-name">Warm Minimal</span>
+                      <span class="design-item-meta">
+                        <span class="design-badge">tokens</span>
+                        <span class="design-badge">spec</span>
+                      </span>
+                    </button>
+
+                  </div>
+                </aside>
+
+                <!-- ── Droite : détail du système sélectionné (onglet Tokens) ── -->
+                <div class="design-detail">
+                  <header class="design-detail-head">
+                    <div class="design-detail-titles">
+                      <div class="design-detail-title">Nordic Mist</div>
+                      <div class="design-detail-id">open-design/nordic-mist</div>
+                    </div>
+                    <span style="flex:1"></span>
+                    <span class="design-active-tag"><span class="ic" data-ic="check" data-size="12"></span> Base active</span>
+                  </header>
+
+                  <div class="design-detail-tabs" role="tablist">
+                    <button class="design-dtab" role="tab" aria-selected="false">Aperçu</button>
+                    <button class="design-dtab on" role="tab" aria-selected="true">Tokens</button>
+                    <button class="design-dtab" role="tab" aria-selected="false">Spec</button>
+                  </div>
+
+                  <div class="design-detail-body">
+                    <div class="design-tokens scroll">
+
+                      <div class="design-tokens-label">Couleurs</div>
+                      <div class="design-swatches">
+                        <div class="design-swatch" title="bg: oklch(0.98 0.005 250)">
+                          <span class="design-swatch-chip" style="background:oklch(0.98 0.005 250)"></span>
+                          <span class="design-swatch-name">--bg</span>
+                          <span class="design-swatch-val">oklch(0.98 0.005 250)</span>
+                        </div>
+                        <div class="design-swatch" title="surface: oklch(0.95 0.01 240)">
+                          <span class="design-swatch-chip" style="background:oklch(0.95 0.01 240)"></span>
+                          <span class="design-swatch-name">--surface</span>
+                          <span class="design-swatch-val">oklch(0.95 0.01 240)</span>
+                        </div>
+                        <div class="design-swatch" title="text: oklch(0.30 0.02 250)">
+                          <span class="design-swatch-chip" style="background:oklch(0.30 0.02 250)"></span>
+                          <span class="design-swatch-name">--text</span>
+                          <span class="design-swatch-val">oklch(0.30 0.02 250)</span>
+                        </div>
+                        <div class="design-swatch" title="primary: oklch(0.55 0.08 250)">
+                          <span class="design-swatch-chip" style="background:oklch(0.55 0.08 250)"></span>
+                          <span class="design-swatch-name">--primary</span>
+                          <span class="design-swatch-val">oklch(0.55 0.08 250)</span>
+                        </div>
+                        <div class="design-swatch" title="secondary: oklch(0.70 0.06 160)">
+                          <span class="design-swatch-chip" style="background:oklch(0.70 0.06 160)"></span>
+                          <span class="design-swatch-name">--secondary</span>
+                          <span class="design-swatch-val">oklch(0.70 0.06 160)</span>
+                        </div>
+                        <div class="design-swatch" title="accent: oklch(0.68 0.10 200)">
+                          <span class="design-swatch-chip" style="background:oklch(0.68 0.10 200)"></span>
+                          <span class="design-swatch-name">--accent</span>
+                          <span class="design-swatch-val">oklch(0.68 0.10 200)</span>
+                        </div>
+                      </div>
+
+                      <div class="design-tokens-label">Autres tokens</div>
+                      <div class="design-token-rows">
+                        <div class="design-token-row">
+                          <span class="design-token-name">--font-display</span>
+                          <span class="design-token-val">"Outfit", system-ui, sans-serif</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--font-body</span>
+                          <span class="design-token-val">"Inter", system-ui, sans-serif</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--radius-sm</span>
+                          <span class="design-token-val">8px</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--radius</span>
+                          <span class="design-token-val">14px</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--radius-lg</span>
+                          <span class="design-token-val">22px</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--space</span>
+                          <span class="design-token-val">16px</span>
+                        </div>
+                        <div class="design-token-row">
+                          <span class="design-token-name">--shadow</span>
+                          <span class="design-token-val">0 8px 30px rgba(20, 30, 60, 0.10)</span>
+                        </div>
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+              </div><!-- /design-shell -->
+
+            </div><!-- /studio-outlet -->
+          </div><!-- /studio-root -->
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Shugu Forge — Image Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/celestial-veil.css"/>
+</head>
+<body>
+  <!-- ── Fond bureau + aurora animée ───────────────────────────── -->
+  <div class="desktop">
+    <div class="aurora" style="opacity:.55">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+      <div class="blob b3"></div>
+    </div>
+  </div>
+
+  <!-- ── Fenêtre frameless ─────────────────────────────────────── -->
+  <div class="window">
+
+    <!-- Titlebar -->
+    <div class="titlebar">
+      <div class="traffic">
+        <button class="dot close" aria-label="Close" title="Close Shugu Forge"></button>
+        <button class="dot min" aria-label="Minimize" title="Minimize"></button>
+        <button class="dot max" aria-label="Maximize" title="Toggle maximize"></button>
+      </div>
+      <button class="tb-action tb-side-toggle" title="Hide side panel">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><path d="M6 9l-3 3 3 3"/></svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <div class="brand-name">Shugu Forge<span class="sub">/ shugu-forge</span></div>
+      </div>
+      <div class="tb-spacer"></div>
+      <div class="tb-search">
+        <span class="ic" data-ic="search" data-size="13"></span>
+        <span>Search files, commands, generations…</span>
+        <span class="kbd">⌘K</span>
+      </div>
+      <div class="tb-spacer"></div>
+      <button class="tb-action" title="History"><span class="ic" data-ic="history" data-size="15"></span></button>
+      <button class="tb-action" title="Notifications"><span class="ic" data-ic="bell" data-size="15"></span></button>
+    </div>
+
+    <div class="main">
+
+      <!-- Activity rail (image actif) -->
+      <nav class="rail">
+        <button class="rail-btn" aria-label="Chat"><span class="ic" data-ic="chat"></span><span class="rail-tip">Chat</span></button>
+        <button class="rail-btn" aria-label="Editor"><span class="ic" data-ic="code"></span><span class="rail-tip">Editor</span></button>
+        <button class="rail-btn" aria-label="Source Control"><span class="ic" data-ic="git"></span><span class="rail-tip">Source Control</span></button>
+        <div class="rail-divider"></div>
+        <button class="rail-btn active" aria-label="Image"><span class="ic" data-ic="image"></span><span class="rail-tip">Image</span></button>
+        <button class="rail-btn" aria-label="Studio"><span class="ic" data-ic="palette"></span><span class="rail-tip">Studio</span></button>
+        <button class="rail-btn" aria-label="Agents"><span class="ic" data-ic="agent"></span><span class="rail-tip">Agents</span></button>
+        <button class="rail-btn" aria-label="Gallery"><span class="ic" data-ic="gallery"></span><span class="rail-tip">Gallery</span></button>
+        <div class="rail-bottom">
+          <button class="rail-btn" aria-label="Settings"><span class="ic" data-ic="gear"></span><span class="rail-tip">Settings</span></button>
+          <button class="rail-avatar" aria-label="Account" title="Account">SH</button>
+        </div>
+      </nav>
+
+      <!-- PAS de side panel gauche : la vue image occupe toute la largeur -->
+
+      <!-- Content -->
+      <div class="content">
+        <div class="content-head">
+          <div class="content-title">Image Studio</div>
+          <div class="content-sub">flux.1 · sdxl · lcm-fast</div>
+          <div style="flex:1"></div>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="11"></span> Variations</button>
+          <button class="lgb lgb-sm"><span class="ic" data-ic="download" data-size="11"></span> Export</button>
+        </div>
+
+        <div class="content-body">
+
+          <!-- ImageView — image-shell : canvas (aperçu) à gauche, contrôles à droite -->
+          <div class="image-shell">
+
+            <!-- Canevas + aperçu -->
+            <div class="image-canvas">
+              <div class="image-stage">
+                <!-- État : aperçu d'une image générée (ratio 1:1) -->
+                <div class="preview" style="aspect-ratio:1 / 1">
+                  <div class="img-content" style="background:radial-gradient(circle at 30% 30%, hsl(276 80% 70%) 0%, transparent 50%), radial-gradient(circle at 70% 70%, hsl(336 80% 60%) 0%, transparent 50%), radial-gradient(circle at 60% 30%, hsl(36 80% 60%) 0%, transparent 55%), linear-gradient(135deg, #2a1437 0%, #0d0d18 100%)"></div>
+                  <div class="img-grain"></div>
+                  <div style="position:absolute; left:14px; bottom:14px; right:14px; display:flex; gap:8px; flex-wrap:wrap">
+                    <button class="lgb lgb-sm"><span class="ic" data-ic="download" data-size="12"></span> Path</button>
+                    <button class="lgb lgb-sm"><span class="ic" data-ic="sparkle" data-size="12"></span> Variations</button>
+                    <button class="lgb lgb-sm"><span class="ic" data-ic="copy" data-size="12"></span> Copy prompt</button>
+                    <button class="lgb lgb-sm"><span class="ic" data-ic="image" data-size="12"></span> Brand ref</button>
+                    <span style="flex:1"></span>
+                    <span class="chip" style="background:rgba(0,0,0,0.5)">seed 8204</span>
+                  </div>
+                </div>
+              </div>
+              <div style="margin-top:14px; display:flex; gap:8px; align-items:center">
+                <span class="chip">flux.1</span>
+                <span class="chip tertiary">1:1</span>
+                <span class="chip" style="text-transform:none">painterly</span>
+                <span class="chip">done</span>
+                <span style="flex:1"></span>
+                <span style="font-size:11px; font-family:var(--font-mono); color:var(--on-surface-muted)">6 in this session</span>
+              </div>
+            </div>
+
+            <!-- Panneau de paramètres -->
+            <div class="image-controls scroll" style="padding-left:0">
+
+              <div class="panel">
+                <div class="panel-title">Prompt</div>
+                <textarea placeholder="A dreamy aurora over still water…">interface companion mascot in a quiet desktop IDE, luminous glass, precise product illustration</textarea>
+                <div class="label-row"><span class="l">Negative</span></div>
+                <textarea placeholder="blurry, watermark…" style="min-height:54px">blurry, watermark, lowres, jpeg artifacts</textarea>
+                <button class="lgb lgb-primary lgb-lg" style="width:100%; margin-top:14px">
+                  <span class="ic" data-ic="sparkle" data-size="14"></span> Generate
+                </button>
+              </div>
+
+              <div class="panel">
+                <div class="panel-title">Composition</div>
+                <div class="label-row"><span class="l">Ratio</span><span class="v">1:1</span></div>
+                <div class="ratio-row">
+                  <button class="ratio-btn on">1:1</button>
+                  <button class="ratio-btn">4:3</button>
+                  <button class="ratio-btn">3:4</button>
+                  <button class="ratio-btn">16:9</button>
+                  <button class="ratio-btn">9:16</button>
+                </div>
+                <div class="label-row"><span class="l">Style</span></div>
+                <div class="style-chips">
+                  <button class="style-chip">product</button>
+                  <button class="style-chip">cinematic</button>
+                  <button class="style-chip">vector</button>
+                  <button class="style-chip on">anime</button>
+                  <button class="style-chip">photo</button>
+                  <button class="style-chip">3d</button>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-title">Sampling</div>
+                <div class="label-row"><span class="l">Model</span><span class="v">flux.1</span></div>
+                <div class="image-model-list">
+                  <button class="image-model-btn on">
+                    <span>Flux.1 [dev]</span>
+                    <small>comfyui · 12 GB · qualité</small>
+                  </button>
+                  <button class="image-model-btn">
+                    <span>SDXL 1.0</span>
+                    <small>comfyui · 6.5 GB · polyvalent</small>
+                  </button>
+                  <button class="image-model-btn">
+                    <span>LCM Fast</span>
+                    <small>comfyui · 2 GB · aperçu rapide</small>
+                  </button>
+                </div>
+                <input class="image-model-custom" value="comfyui/flux1-dev.safetensors" placeholder="provider/model ou comfyui/checkpoint.safetensors"/>
+                <div class="label-row"><span class="l">Steps</span><span class="v">28</span></div>
+                <input type="range" min="4" max="50" value="28" class="slider"/>
+                <div class="label-row"><span class="l">Guidance</span><span class="v">7.5</span></div>
+                <input type="range" min="1" max="15" step="0.5" value="7.5" class="slider"/>
+                <div class="label-row"><span class="l">Seed</span><span class="v">8204</span></div>
+                <input type="range" min="0" max="99999" value="8204" class="slider"/>
+              </div>
+
+              <div class="panel">
+                <div class="panel-title">Recent</div>
+                <div class="image-recent-list">
+                  <button class="image-recent-item">
+                    <span class="image-recent-thumb" style="background:radial-gradient(circle at 30% 30%, hsl(200 80% 70%) 0%, transparent 50%), linear-gradient(135deg, #14283a 0%, #0d0d18 100%)"></span>
+                    <span class="image-recent-meta">
+                      <strong>mascotte chibi devant un éditeur, verre lumineux</strong>
+                      <small>flux.1 · 14 juin 13:58</small>
+                    </span>
+                  </button>
+                  <button class="image-recent-item">
+                    <span class="image-recent-thumb" style="background:radial-gradient(circle at 60% 40%, hsl(320 80% 65%) 0%, transparent 50%), linear-gradient(135deg, #2a1437 0%, #0d0d18 100%)"></span>
+                    <span class="image-recent-meta">
+                      <strong>aurore mauve au-dessus d'un lac calme</strong>
+                      <small>sdxl · 14 juin 11:20</small>
+                    </span>
+                  </button>
+                  <button class="image-recent-item">
+                    <span class="image-recent-thumb" style="background:radial-gradient(circle at 40% 60%, hsl(150 80% 60%) 0%, transparent 50%), linear-gradient(135deg, #0f2a24 0%, #0d0d18 100%)"></span>
+                    <span class="image-recent-meta">
+                      <strong>icône d'application, dégradé celestial veil</strong>
+                      <small>lcm-fast · hier 18:04</small>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../assets/icons.js"></script>
+</body>
+</html>
